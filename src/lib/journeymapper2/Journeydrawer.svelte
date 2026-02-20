@@ -184,14 +184,12 @@
       top: 0;
       right: 0;
       bottom: 0;
-      width: 340px;
       z-index: 201;
       display: flex;
+      width: 420px;
       flex-direction: column;
       background: #F4EFE5;
-      border-left: 1px solid #DFC3A8;
-      box-shadow: -8px 0 40px rgba(160, 100, 60, 0.12);
-      font-family: 'DM Sans', sans-serif;
+      border-left: 1px solid #;
       overflow: hidden;
     }
   
@@ -254,7 +252,7 @@
     .drawer-body {
       flex: 1;
       overflow-y: auto;
-      padding: 24px 20px;
+      padding: 2em;
       display: flex;
       flex-direction: column;
       gap: 20px;
