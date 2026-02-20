@@ -1,4 +1,4 @@
-<script>
+<script lang="ts">
   import JourneyGrid      from '$lib/journeymapper2/JourneyGrid.svelte';
   import JourneyLine      from '$lib/journeymapper2/JourneyLine.svelte';
   import JourneyNodes     from '$lib/journeymapper2/JourneyNodes.svelte';

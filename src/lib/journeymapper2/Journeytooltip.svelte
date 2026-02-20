@@ -21,7 +21,7 @@
   $: step = $hoveredIndex >= 0 ? data[$hoveredIndex] : null;
 
   // ── Tooltip dimensions (must match CSS below) ──────────────────────────────
-  const TIP_W = 200;
+  const TIP_W = 375;
   const TIP_H = 40 + metrics.length * 28; // approximate
   const OFFSET_X = 14;
   const OFFSET_Y = 12;
@@ -41,15 +41,17 @@
 
 {#if step}
   <div
-    class="tooltip"
+    class="tooltip flex flex-col"
     style="left: {tipX}px; top: {tipY}px; width: {TIP_W}px;"
     role="tooltip"
     aria-live="polite"
   >
-    <p class="tip-step">{step.step}</p>
-    <div class="tip-stage">{step.stage}</div>
+    <div class="tip-header flex flex-col w-full align-center justify-center py-2 gap-1">
+      <p class="tip-stage flex text-2xs uppercase justify-center">{step.stage}</p>
+      <p class="tip-step flex justify-center w-full text-lg font-medium leading-none">{step.step}</p>
+    </div>
 
-    <div class="tip-metrics">
+    <div class="tip-metrics pt-2">
       {#each metrics as m}
         <div class="tip-row">
           <span class="tip-dot" style="background: {m.color};" />
@@ -75,24 +77,11 @@
     transition: left 60ms linear, top 60ms linear;
   }
 
-  .tip-step {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    font-weight: bold;
-    color: #5A3E28;
-    letter-spacing: 0.03em;
-    margin: 0 0 2px;
-    line-height: 1.4;
-  }
-
-  .tip-stage {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 9px;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: #A08060;
-    margin-bottom: 10px;
-  }
+.tip-header {
+  border-bottom: #5A3E28 .5px dotted;
+  justify-content: center;
+  align-content: center;
+}
 
   .tip-metrics {
     display: flex;
@@ -107,25 +96,23 @@
   }
 
   .tip-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
+    width: .25em;
+    height: .725em;
+    border-radius: 2em;
     flex-shrink: 0;
     opacity: 0.9;
   }
 
   .tip-label {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 10px;
+    font-size: .825em;
     color: #7A5A3A;
     flex: 1;
   }
 
   .tip-value {
-    font-family: 'Space Mono', monospace;
-    font-size: 9px;
+    font-size: .825em;
     color: #5A3E28;
-    font-weight: bold;
+    font-weight: 500;
     text-align: right;
     white-space: nowrap;
   }

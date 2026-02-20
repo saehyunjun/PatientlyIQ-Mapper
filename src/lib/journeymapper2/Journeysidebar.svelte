@@ -190,8 +190,8 @@
       flex-direction: column;
       min-height: 100%;
       background: #F4EFE5;
-      border-right: 1px solid #DFC3A8;
-      font-family: 'DM Sans', sans-serif;
+      border-right: 1px solid #5E5E5E;
+      font-family: 'IBM Plex Sans', sans-serif;
       transition: width 280ms cubic-bezier(0.4, 0, 0.2, 1);
       overflow: hidden;
       flex-shrink: 0;
@@ -211,7 +211,7 @@
       padding: 0 8px;
       height: 40px;
       background: #EDE5D8;
-      border-bottom: 1px solid #DFC3A8;
+      border-bottom: .5px dotted #5E5E5E;
       flex-shrink: 0;
       gap: 8px;
     }

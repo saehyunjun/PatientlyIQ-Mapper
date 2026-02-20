@@ -5,8 +5,8 @@
   <div class="legend py-2">
     {#each items as item}
       <div class="legend-item">
-        <svg width="28" height="" aria-hidden="true">
-          <circle cx="6" cy="6" r="1.5" fill={item.color} opacity="0.9" />
+        <svg width="12" height="" aria-hidden="true">
+          <circle r="5" fill={item.color} opacity="0.9" />
         </svg>
         <span>{item.label}</span>
       </div>

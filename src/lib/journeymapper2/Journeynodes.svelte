@@ -19,7 +19,7 @@
       <!-- Inner filled dot -->
       <circle
         {cx} {cy}
-        r={active ? radius * 3.5 : radius * 2.5}
+        r={active ? radius * 2.5 : radius * 1.25}
         fill={color}
         opacity="0.9"
       />

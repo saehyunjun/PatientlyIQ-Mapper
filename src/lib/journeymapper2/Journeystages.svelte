@@ -50,6 +50,8 @@
       x={LEFT_AXIS_WIDTH + group.startIndex * STEP_WIDTH} y="0"
       width={stageWidth(group)} height={SVG_HEIGHT}
       fill={stageColorMap[group.stage_id]}
+      opacity="0.3"
+
     />
   {/each}
 

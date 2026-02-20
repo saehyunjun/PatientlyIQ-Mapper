@@ -36,7 +36,7 @@
         x={LEFT_AXIS_WIDTH + i * STEP_WIDTH} y={TOP_PADDING}
         width={STEP_WIDTH} height={GRID_HEIGHT}
         fill={stageColorMap[d.stage_id]}
-        opacity="0.6"
+        opacity="0.525"
         pointer-events="none"
       />
     {/if}
