@@ -1,0 +1,65 @@
+[
+{
+  "study_id": "STU-D-302",
+  "study_name": "STUDY-302",
+  "sponsor": "SPONSOR Pharmaceuticals Inc.",
+  "title": "A Phase 3, Randomized, Double-blind, Placebo-controlled, Multicenter Study to Evaluate the Efficacy and Safety of STU101 Administered as Adjunctive Therapy in Focal Onset Seizures in Pediatric and Adolescent Subjects Aged 2 to <18 Years",
+  "phase": "3",
+  "indication": "Focal Onset Seizures (Epilepsy)",
+  "therapeutic_area": "Neurology",
+  "indication_level_quotes": "1320",
+  "therapeutic_area_quotes": "12295",
+  "population": {
+    "age_range": "2 to <18 years",
+    "condition": "Focal onset seizures",
+    "inclusion_highlights": [
+      "Diagnosis of focal epilepsy",
+      "History of uncontrolled focal onset seizures despite at least one prior ASM",
+      "Stable dose of current ASMs",
+      "Body weight \u2265 10 kg"
+    ]
+  },
+  "design": {
+    "randomization": "Yes",
+    "control": "Placebo-controlled",
+    "blinding": "Double-blind",
+    "arms": 2,
+    "multicenter": true
+  },
+  "total_visits": 52,
+  "total_weeks": 102,
+  "visit_schedule_json": "patient_burden_mapper_visit_schedule_FULL.json"
+},
+{
+  "study_id": "2",
+  "study_name": "DECIPHERA-PV-3",
+  "sponsor": "Deciphera Pharmaceuticals",
+  "title": "A Phase 3, Randomized, Double-blind, Placebo-controlled, Multicenter Study to Evaluate the Efficacy and Safety of Sapablursen in Adults with Phlebotomy-Dependent Polycythemia Vera",
+  "phase": "3",
+  "indication": "Polycythemia Vera",
+  "therapeutic_area": "Hematology",
+  "indication_level_quotes": "1540",
+  "therapeutic_area_quotes": "11970",
+  "population": {
+    "age_range": "Adults 18+",
+    "condition": "Phlebotomy-dependent Polycythemia Vera",
+    "inclusion_highlights": [
+      "Diagnosis of PV per WHO 2016 criteria",
+      "Phlebotomy dependent (\u22653 in 28 weeks or \u22655 in 1 year)",
+      "Hematocrit <45% prior to randomization",
+      "ECOG performance status 0-2",
+      "Stable CRT regimen or none"
+    ]
+  },
+  "design": {
+    "randomization": "Yes",
+    "control": "Placebo-controlled",
+    "blinding": "Double-blind",
+    "arms": 2,
+    "multicenter": true
+  },
+  "total_visits": 16,
+  "total_weeks": 160,
+  "visit_schedule_json": "sapablursen_pv_visit_schedule.json"
+}
+]

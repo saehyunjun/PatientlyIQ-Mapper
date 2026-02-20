@@ -1,0 +1,200 @@
+[
+    {
+      "stage_id": "1",
+      "stage": "Initial Symptoms & Care",
+      "step_id": "1",
+      "step": "Initial Symptoms",
+      "sentiment": "3",
+      "plutchik_score": "alarm",
+      "emotional_state": "4",
+      "provider_trust": "5",
+      "medical_confidence": "2"
+    },
+    {
+      "stage_id": "1",
+      "stage": "Initial Symptoms & Care",
+      "step_id": "2",
+      "step": "Mild Symptom Improvement",
+      "sentiment": "4",
+      "plutchik_score": "optimism",
+      "emotional_state": "3",
+      "provider_trust": "4",
+      "medical_confidence": "3"
+    },
+    {
+      "stage_id": "1",
+      "stage": "Initial Symptoms & Care",
+      "step_id": "3",
+      "step": "Initial Care",
+      "sentiment": "2",
+      "plutchik_score": "doubt",
+      "emotional_state": "2",
+      "provider_trust": "3",
+      "medical_confidence": "2"
+    },
+    {
+      "stage_id": "2",
+      "stage": "Diagnostic Journey",
+      "step_id": "4",
+      "step": "Continued Progression",
+      "sentiment": "1",
+      "plutchik_score": "frustration",
+      "emotional_state": "3",
+      "provider_trust": "2",
+      "medical_confidence": "2"
+    },
+    {
+      "stage_id": "2",
+      "stage": "Diagnostic Journey",
+      "step_id": "5",
+      "step": "Referral to Neurologist",
+      "sentiment": "3",
+      "plutchik_score": "anticipation",
+      "emotional_state": "4",
+      "provider_trust": "4",
+      "medical_confidence": "3"
+    },
+    {
+      "stage_id": "2",
+      "stage": "Diagnostic Journey",
+      "step_id": "6",
+      "step": "Misdiagnosis",
+      "sentiment": "1",
+      "plutchik_score": "anger",
+      "emotional_state": "2",
+      "provider_trust": "2",
+      "medical_confidence": "3"
+    },
+    {
+      "stage_id": "2",
+      "stage": "Diagnostic Journey",
+      "step_id": "7",
+      "step": "Second Opinion",
+      "sentiment": "3",
+      "plutchik_score": "relief",
+      "emotional_state": "4",
+      "provider_trust": "5",
+      "medical_confidence": "4"
+    },
+    {
+      "stage_id": "2",
+      "stage": "Diagnostic Journey",
+      "step_id": "8",
+      "step": "Referral to Neurology COE",
+      "sentiment": "2",
+      "plutchik_score": "uncertainty",
+      "emotional_state": "3",
+      "provider_trust": "4",
+      "medical_confidence": "3"
+    },
+    {
+      "stage_id": "2",
+      "stage": "Diagnostic Journey",
+      "step_id": "9",
+      "step": "Parkinson's Diagnosis",
+      "sentiment": "4",
+      "plutchik_score": "relief",
+      "emotional_state": "3",
+      "provider_trust": "4",
+      "medical_confidence": "4"
+    },
+    {
+      "stage_id": "2",
+      "stage": "Diagnostic Journey",
+      "step_id": "10",
+      "step": "Continued Regression",
+      "sentiment": "2",
+      "plutchik_score": "fear",
+      "emotional_state": "1",
+      "provider_trust": "2",
+      "medical_confidence": "3"
+    },
+    {
+      "stage_id": "3",
+      "stage": "MSA Diagnosis & Adaptation",
+      "step_id": "11",
+      "step": "MSA Diagnosis",
+      "sentiment": "1",
+      "plutchik_score": "shock",
+      "emotional_state": "1",
+      "provider_trust": "3",
+      "medical_confidence": "2"
+    },
+    {
+      "stage_id": "3",
+      "stage": "MSA Diagnosis & Adaptation",
+      "step_id": "12",
+      "step": "Establishing OT/PT/ST",
+      "sentiment": "3",
+      "plutchik_score": "determination",
+      "emotional_state": "3",
+      "provider_trust": "4",
+      "medical_confidence": "3"
+    },
+    {
+      "stage_id": "3",
+      "stage": "MSA Diagnosis & Adaptation",
+      "step_id": "13",
+      "step": "Joining Online Communities",
+      "sentiment": "4",
+      "plutchik_score": "hope",
+      "emotional_state": "5",
+      "provider_trust": "4",
+      "medical_confidence": "4"
+    },
+    {
+      "stage_id": "3",
+      "stage": "MSA Diagnosis & Adaptation",
+      "step_id": "14",
+      "step": "Voice Banking",
+      "sentiment": "4",
+      "plutchik_score": "proactive",
+      "emotional_state": "4",
+      "provider_trust": "3",
+      "medical_confidence": "4"
+    },
+    {
+      "stage_id": "3",
+      "stage": "MSA Diagnosis & Adaptation",
+      "step_id": "15",
+      "step": "Accelerated MSA Progression",
+      "sentiment": "2",
+      "plutchik_score": "grief",
+      "emotional_state": "2",
+      "provider_trust": "3",
+      "medical_confidence": "3"
+    },
+    {
+      "stage_id": "4",
+      "stage": "Clinical Trial Consideration",
+      "step_id": "16",
+      "step": "Reading Patient Account of Participation",
+      "sentiment": "5",
+      "plutchik_score": "inspiration",
+      "emotional_state": "4",
+      "provider_trust": "3",
+      "medical_confidence": "4"
+    },
+    {
+      "stage_id": "4",
+      "stage": "Clinical Trial Consideration",
+      "step_id": "17",
+      "step": "Neurologist Presents Clinical Trial Options",
+      "sentiment": "4",
+      "plutchik_score": "hope",
+      "emotional_state": "3",
+      "provider_trust": "5",
+      "medical_confidence": "4"
+    },
+    {
+      "stage_id": "4",
+      "stage": "Clinical Trial Consideration",
+      "step_id": "18",
+      "step": "Choosing Between Trials",
+      "sentiment": "3",
+      "plutchik_score": "deliberation",
+      "emotional_state": "3",
+      "provider_trust": "4",
+      "medical_confidence": "3"
+    }
+  ]

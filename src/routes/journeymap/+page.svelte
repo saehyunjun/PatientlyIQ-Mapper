@@ -1,0 +1,142 @@
+<script>
+    import JourneyGrid   from '$lib/journeymapper2/JourneyGrid.svelte';
+    import JourneyLine   from '$lib/journeymapper2/JourneyLine.svelte';
+    import JourneyNodes  from '$lib/journeymapper2/JourneyNodes.svelte';
+    import JourneyLegend from '$lib/journeymapper2/JourneyLegend.svelte';
+    import JourneyStages    from '$lib/journeymapper2/JourneyStages.svelte';
+    import JourneySentiment from '$lib/journeymapper2/JourneySentiment.svelte';
+    import JourneyTooltip   from '$lib/journeymapper2/Journeytooltip.svelte';
+    import JourneyDrawer    from '$lib/journeymapper2/JourneyDrawer.svelte';
+  
+    import { STEP_WIDTH, LEFT_AXIS_WIDTH } from '$lib/journeymapper2/journeyConfig.js';
+  
+    let scrollEl;
+  
+    const metrics = [
+      { key: 'emotional_state',    color: '#9b6bc4', label: 'Emotional State' },
+      { key: 'provider_trust',     color: '#3a7fc1', label: 'Trust in Providers' },
+      { key: 'medical_confidence', color: '#c8902a', label: 'Confidence in Medical Knowledge' },
+    ];
+  
+    const journeyData = [
+      {
+        stage_id: "1", stage: "Initial Symptoms", step_id: "1",
+        step: "Initial Symptom Onset", sentiment: "1", plutchik_score: "alarm",
+        emotional_state: "4", provider_trust: "5", medical_confidence: "2"
+      },
+      {
+        stage_id: "1", stage: "Initial Symptoms", step_id: "2",
+        step: "Mild Symptom Improvement", sentiment: "2", plutchik_score: "hope",
+        emotional_state: "2", provider_trust: "3", medical_confidence: "1"
+      },
+      {
+        stage_id: "2", stage: "Initial Care", step_id: "3",
+        step: "Initial Care", sentiment: "1", plutchik_score: "trust",
+        emotional_state: "-1", provider_trust: "1", medical_confidence: "-1"
+      },
+      {
+        stage_id: "2", stage: "Initial Care", step_id: "4",
+        step: "Continued Regression", sentiment: "-1", plutchik_score: "sadness",
+        emotional_state: "-2", provider_trust: "-1", medical_confidence: "-2"
+      },
+      {
+        stage_id: "3", stage: "Neurology", step_id: "5",
+        step: "Referral to Neurologist", sentiment: "1", plutchik_score: "anticipation",
+        emotional_state: "1", provider_trust: "2", medical_confidence: "0"
+      },
+      {
+        stage_id: "3", stage: "Neurology", step_id: "6",
+        step: "Misdiagnosis", sentiment: "-2", plutchik_score: "surprise",
+        emotional_state: "3", provider_trust: "-2", medical_confidence: "1"
+      },
+      {
+        stage_id: "4", stage: "Second Opinion", step_id: "7",
+        step: "Second Opinion", sentiment: "1", plutchik_score: "hope",
+        emotional_state: "2", provider_trust: "1", medical_confidence: "2"
+      },
+      {
+        stage_id: "4", stage: "Diagnosis", step_id: "8",
+        step: "Parkinson's Diagnosis", sentiment: "-1", plutchik_score: "grief",
+        emotional_state: "-3", provider_trust: "-1", medical_confidence: "-4"
+      },
+      {
+        stage_id: "5", stage: "Community", step_id: "9",
+        step: "Joining Online Communities", sentiment: "2", plutchik_score: "joy",
+        emotional_state: "3", provider_trust: "2", medical_confidence: "3"
+      },
+      {
+        stage_id: "6", stage: "Trials", step_id: "10",
+        step: "Choosing Between Trials", sentiment: "1", plutchik_score: "anticipation",
+        emotional_state: "1", provider_trust: "3", medical_confidence: "2"
+      }
+    ];
+  </script>
+  
+  <div class="journey-wrapper flex flex-col md:flex-row">
+  <!-- Journey Persona Sidebar--->
+  <div class="journey-sidebar flex flex-col mt-16 md:w-1/5 bg-slate-100">
+    <div class="section-label text-lg px-8">Persona Select</div>
+
+
+  </div>
+
+    <!-- ── Journey Index ─────────────────────────────────────── -->
+   <div class="journey-index flex flex-col mt-16 md:w-4/5">
+    <div class="section-label text-lg px-8">Journey Index</div>
+  
+    <!--
+      Single shared scroll container for both the chart and the stage band.
+      Both SVGs use identical LEFT_AXIS_WIDTH + STEP_WIDTH * i coordinates,
+      so columns are guaranteed to line up perfectly.
+    -->
+    <div class="shared-scroll" bind:this={scrollEl}>
+      <JourneyGrid data={journeyData}>
+        {#each metrics as m}
+          <JourneyLine  data={journeyData} metricKey={m.key} color={m.color} label={m.label} />
+        {/each}
+        {#each metrics as m}
+          <JourneyNodes data={journeyData} metricKey={m.key} color={m.color} />
+        {/each}
+      </JourneyGrid>
+      <JourneyLegend items={metrics} />    
+      <JourneyStages data={journeyData} />
+  
+      <JourneySentiment data={journeyData} />
+  
+      <JourneyTooltip
+        data={journeyData}
+        metrics={metrics}
+        anchorEl={scrollEl}
+        stepWidth={STEP_WIDTH}
+        axisWidth={LEFT_AXIS_WIDTH}
+      />
+    </div>
+  
+    <JourneyDrawer data={journeyData} metrics={metrics} />
+  
+  </div>
+</div>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
+  
+    :global(body) {
+      background: #F4EFE5;
+      margin: 0;
+      padding: 0;
+    }
+  
+    .journey-wrapper {
+      background: #F4EFE5;
+      color: #5A3E28;
+      font-family: 'DM Sans', sans-serif;
+      padding: 16px 0;
+    }
+  
+    /* One scroll container — both SVGs scroll together */
+    .shared-scroll {
+      overflow-x: auto;
+      overflow-y: visible;
+      background: #F4EFE5;
+      position: relative;
+    }
+  </style>

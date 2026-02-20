@@ -1,0 +1,242 @@
+[
+  {
+    "word": "Supported",
+    "frequency": 35,
+    "topic": "Hospital Staff",
+    "parent topic": "visit experience",
+    "group": "Infusion Experience",
+    "sentiment": "entirely positive"
+  },
+  {
+    "word": "Grateful",
+    "frequency": 5,
+    "topic": "treatment availability",
+    "parent topic": "drug access",
+    "group": "Drug Sentiment",
+    "sentiment": "entirely positive"
+  },
+  {
+    "word": "Fatigue",
+    "frequency": 11,
+    "topic": "side effects",
+    "parent topic": "drug impact",
+    "group": "Infusion Experience",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Insurance",
+    "frequency": 45,
+    "topic": "Insurance Issues",
+    "parent topic": "drug impact",
+    "group": "Infusion Experience",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Denied",
+    "frequency": 35,
+    "topic": "insurance issues",
+    "parent topic": "system barriers",
+    "group": "Drug Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Pain",
+    "frequency": 25,
+    "topic": "infusion discomfort",
+    "parent topic": "physical experience",
+    "group": "Infusion Experience",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Improvement",
+    "frequency": 3,
+    "topic": "treatment response",
+    "parent topic": "drug impact",
+    "group": "Drug Sentiment",
+    "sentiment": "entirely positive"
+  },
+  {
+    "word": "Itching",
+    "frequency": 19,
+    "topic": "Infusion Discomfort",
+    "parent topic": "physical experience",
+    "group": "Infusion Experience",
+    "sentiment": "neutral"
+  },
+  {
+    "word": "Travel",
+    "frequency": 29,
+    "topic": "logistical burden",
+    "parent topic": "system barriers",
+    "group": "Infusion Experience",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Appreciation",
+    "frequency": 41,
+    "topic": "Symptom Relief",
+    "parent topic": "visit experience",
+    "group": "Infusion Experience",
+    "sentiment": "entirely positive"
+  },
+  {
+    "word": "Long-term",
+    "frequency": 22,
+    "topic": "Long-term Efficacy",
+    "parent topic": "visit experience",
+    "group": "Infusion Experience",
+    "sentiment": "entirely positive"
+  },
+  {
+    "word": "Despair",
+    "frequency": 9,
+    "topic": "Standard of Care",
+    "parent topic": "mental health",
+    "group": "Infusion Experience",
+    "sentiment": "entirely positive"
+  },
+  {
+    "word": "Worsening",
+    "frequency": 22,
+    "topic": "Plateauing Impact",
+    "parent topic": "drug impact",
+    "group": "Drug Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Thankful",
+    "frequency": 15,
+    "topic": "treatment response",
+    "parent topic": "drug impact",
+    "group": "Drug Sentiment",
+    "sentiment": "entirely positive"
+  },
+  {
+    "word": "Allergic Reaction",
+    "frequency": 7,
+    "topic": "adverse reactions",
+    "parent topic": "side effects",
+    "group": "Drug Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Improved Energy",
+    "frequency": 8,
+    "topic": "functional status",
+    "parent topic": "drug impact",
+    "group": "Drug Sentiment",
+    "sentiment": "entirely positive"
+  },
+  {
+    "word": "Declined",
+    "frequency": 9,
+    "topic": "treatment efficacy",
+    "parent topic": "drug impact",
+    "group": "Drug Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Hopeful",
+    "frequency": 12,
+    "topic": "future outlook",
+    "parent topic": "mental health",
+    "group": "Drug Sentiment",
+    "sentiment": "entirely positive"
+  },
+  {
+    "word": "Brain fog",
+    "frequency": 9,
+    "topic": "Brain fog",
+    "parent topic": "CNS Involvement",
+    "group": "CNS Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Seizures",
+    "frequency": 4,
+    "topic": "Seizures",
+    "parent topic": "CNS Involvement",
+    "group": "CNS Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Cognitive decline",
+    "frequency": 4,
+    "topic": "Memory issues",
+    "parent topic": "CNS Involvement",
+    "group": "CNS Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Processing difficulty",
+    "frequency": 2,
+    "topic": "Cognitive Function",
+    "parent topic": "CNS Involvement",
+    "group": "CNS Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Blood-brain barrier",
+    "frequency": 3,
+    "topic": "Treatment Limitation",
+    "parent topic": "Drug Mechanism",
+    "group": "CNS Sentiment",
+    "sentiment": "somewhat negative"
+  },
+  {
+    "word": "Scared",
+    "frequency": 4,
+    "topic": "Caregiver Anxiety",
+    "parent topic": "Mental Health",
+    "group": "CNS Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Unacknowledged",
+    "frequency": 6,
+    "topic": "Lack of Awareness",
+    "parent topic": "Systemic Issues",
+    "group": "CNS Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Slower",
+    "frequency": 3,
+    "topic": "Cognitive Speed",
+    "parent topic": "CNS Involvement",
+    "group": "CNS Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Reading difficulty",
+    "frequency": 2,
+    "topic": "Challenges at School",
+    "parent topic": "Functional Impact",
+    "group": "CNS Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Lack of awareness",
+    "frequency": 4,
+    "topic": "Physician Awareness",
+    "parent topic": "Systemic Issues",
+    "group": "CNS Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Coordination issues",
+    "frequency": 5,
+    "topic": "Coordination issues",
+    "parent topic": "CNS Involvement",
+    "group": "CNS Sentiment",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "Diet",
+    "frequency": 6,
+    "topic": "Lifestyle Management",
+    "parent topic": "Supportive Care",
+    "group": "CNS Sentiment",
+    "sentiment": "somewhat positive"
+  }
+]

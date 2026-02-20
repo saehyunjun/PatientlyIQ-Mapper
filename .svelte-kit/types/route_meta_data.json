@@ -1,0 +1,82 @@
+{
+	"/": [],
+	"/PLHD": [
+		"src/routes/PLHD/+layout.js"
+	],
+	"/alzapoe4": [],
+	"/alzsentiment": [],
+	"/analytics-config": [],
+	"/api/contact": [
+		"src/routes/api/contact/+server.ts"
+	],
+	"/api/journeymapper/study-metadata": [
+		"src/routes/api/journeymapper/study-metadata/+server.ts"
+	],
+	"/api/journeymapper/study-metadata/[studyId]": [
+		"src/routes/api/journeymapper/study-metadata/[studyId]/+server.ts"
+	],
+	"/api/journeymapper/visit-schedule": [
+		"src/routes/api/journeymapper/visit-schedule/+server.ts"
+	],
+	"/api/journeymapper/visit-schedule/[studyId]": [
+		"src/routes/api/journeymapper/visit-schedule/[studyId]/+server.ts"
+	],
+	"/atlas": [
+		"src/routes/atlas/+page.ts"
+	],
+	"/a": [],
+	"/a/components/[componentID]": [],
+	"/a/docs/[docsID]": [],
+	"/bento-grid": [],
+	"/cards": [],
+	"/changelog": [],
+	"/contact": [],
+	"/examples": [],
+	"/examples/[exampleID]": [],
+	"/fun": [],
+	"/in": [],
+	"/in/setup": [],
+	"/in/[compID]": [],
+	"/journeymapper-demo": [],
+	"/journeymapper": [
+		"src/routes/journeymapper/+page.ts"
+	],
+	"/journeymap": [],
+	"/kyborajp": [
+		"src/routes/kyborajp/+page.js"
+	],
+	"/luxe": [],
+	"/luxe/usage": [],
+	"/luxe/[componentID]": [],
+	"/magic": [],
+	"/magic/[compID]": [],
+	"/mint": [],
+	"/oval-demo": [],
+	"/oval-test": [],
+	"/patientcard": [],
+	"/patientsentiment": [],
+	"/patientsentiment/serpent": [],
+	"/pompe-sentiment": [],
+	"/prvatlas": [],
+	"/prvconstellation": [
+		"src/routes/prvconstellation/+page.ts"
+	],
+	"/prvconstellation/[tab]": [
+		"src/routes/prvconstellation/[tab]/+page.ts"
+	],
+	"/prvrpd": [
+		"src/routes/prvrpd/+page.ts"
+	],
+	"/rpdd-table": [],
+	"/rpdprvdash": [
+		"src/routes/rpdprvdash/+page.ts"
+	],
+	"/rpdprvdash/[tab]": [
+		"src/routes/rpdprvdash/[tab]/+page.ts"
+	],
+	"/rpdvouchers": [],
+	"/rpd": [],
+	"/section-example": [],
+	"/sentimentdash": [],
+	"/wordcloud-demo": []
+}

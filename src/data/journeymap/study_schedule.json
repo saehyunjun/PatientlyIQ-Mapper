@@ -1,0 +1,473 @@
+{
+  "study_schedule": [
+    {
+      "stage": "Screening",
+      "visit": "S",
+      "week": "0",
+      "assessments": [
+        "Informed consent/child assent",
+        "Inclusion/exclusion criteria",
+        "Medical and PID history",
+        "Physical exam and vital signs",
+        "Height and weight",
+        "Infection assessment",
+        "Adverse event assessment",
+        "Concomitant medications",
+        "Pregnancy and drug screen",
+        "CBC and blood tests",
+        "Biochemistry panel",
+        "Immunoglobulin levels",
+        "Direct Antiglobulin Test",
+        "IgA and IgM assay"
+      ]
+    },
+    {
+      "stage": "Screening",
+      "visit": "Visit 1",
+      "week": "1",
+      "assessments": [
+        "IgG administration",
+        "SCIG20% administration",
+        "Physical exam and vital signs",
+        "CBC and biochemistry",
+        "Pregnancy test",
+        "Patient diary check"
+      ]
+    },
+    {
+      "stage": "Early",
+      "visit": "Visit 2",
+      "week": "2",
+      "assessments": [
+        "SCIG20% administration",
+        "CBC and biochemistry",
+        "Vital signs",
+        "Urine dipstick"
+      ]
+    },
+    {
+      "stage": "Early",
+      "visit": "Visit 3",
+      "week": "3",
+      "assessments": [
+        "SCIG20% administration",
+        "CBC and biochemistry",
+        "Vital signs",
+        "Urine dipstick"
+      ]
+    },
+    {
+      "stage": "Early",
+      "visit": "Visit 4",
+      "week": "4",
+      "assessments": [
+        "SCIG20% administration",
+        "IgG trough level",
+        "IgG subclass analysis",
+        "Immunogenicity",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Early",
+      "visit": "Visit 5",
+      "week": "5",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Early",
+      "visit": "Visit 6",
+      "week": "6",
+      "assessments": [
+        "Homecare or clinic visit",
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Early",
+      "visit": "Visit 7",
+      "week": "7",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Early",
+      "visit": "Visit 8",
+      "week": "8",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Early",
+      "visit": "Visit 9",
+      "week": "9",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Mid",
+      "visit": "Visit 10",
+      "week": "10",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Mid",
+      "visit": "Visit 11",
+      "week": "11",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Mid",
+      "visit": "Visit 12",
+      "week": "12",
+      "assessments": [
+        "IgG administration",
+        "SCIG20% administration",
+        "IgG trough and subclasses",
+        "Adverse event assessment"
+      ]
+    },
+    {
+      "stage": "Mid",
+      "visit": "Visit 13",
+      "week": "13",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Mid",
+      "visit": "Visit 14",
+      "week": "14",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Early",
+        "visit": "Visit 15",
+      "week": "15",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Mid",
+      "visit": "Visit 16",
+      "week": "16",
+      "assessments": [
+        "Follow-up after dose adjustment",
+        "CBC and biochemistry",
+        "Physical exam and vitals"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 17",
+      "week": "17",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 18",
+      "week": "18",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 19",
+      "week": "19",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 20",
+      "week": "20",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 21",
+      "week": "21",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 22",
+      "week": "22",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 23",
+      "week": "23",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 24",
+      "week": "24",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 25",
+      "week": "25",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 26",
+      "week": "26",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+          "visit": "Visit 27",
+      "week": "27",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 28",
+      "week": "28",
+      "assessments": [
+        "Follow-up visit",
+        "CBC and biochemistry",
+        "Serum reference sample"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 29",
+      "week": "29",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 30",
+      "week": "30",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 31",
+      "week": "31",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 32",
+      "week": "32",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 33",
+      "week": "33",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 34",
+      "week": "34",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 35",
+      "week": "35",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 36",
+      "week": "36",
+      "assessments": [
+        "Follow-up visit",
+        "CBC and biochemistry"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 37",
+      "week": "37",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 38",
+      "week": "38",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 39",
+      "week": "39",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 40",
+      "week": "40",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 41",
+      "week": "41",
+      "assessments": [
+        "Follow-up visit",
+        "IgG concentrations and titers"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 42",
+      "week": "42",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 43",
+      "week": "43",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 45",
+      "week": "45",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Late",
+      "visit": "Visit 46",
+      "week": "46",
+      "assessments": [
+        "SCIG20% administration",
+        "Vital signs"
+      ]
+    },
+    {
+      "stage": "Follow-up",
+      "visit": "Visit 47",
+      "week": "47",
+      "assessments": [
+        "Follow-up visit"
+      ]
+    },
+    {
+      "stage": "Follow-up",
+      "visit": "Visit 48",
+      "week": "48",
+      "assessments": [
+        "Follow-up visit"
+      ]
+    },
+    {
+      "stage": "Follow-up",
+      "visit": "Visit 52 / EOS",
+      "week": "52",
+      "assessments": [
+        "End of study assessments",
+        "PK sampling for IgG",
+        "Immunogenicity",
+        "QOL questionnaire"
+      ]
+    }
+  ]
+}

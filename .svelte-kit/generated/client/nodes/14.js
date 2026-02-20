@@ -1,0 +1,1 @@
+export { default as component } from "../../../../src/routes/analytics-config/+page.svelte";

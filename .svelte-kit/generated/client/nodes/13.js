@@ -1,0 +1,1 @@
+export { default as component } from "../../../../src/routes/alzsentiment/+page.svelte";

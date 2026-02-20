@@ -1,0 +1,318 @@
+[
+  {
+    "Assessment": "6MWT with pulse oximetry",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "ADA",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Adverse Events",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Alcohol Screen",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Antiplatelet Antibodies",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Archived Serum Sample",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "AUA-SI",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "BDI-II",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "Blood Draw",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Body Weight",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Bone markers",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "BRIEF-SR",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "C-SSRS",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "CGI-S",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "Chemistry Panel (Fasting)",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Clinic Visit",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Clinical Laboratory Tests",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Coagulation Panel",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Concomitant Medications",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "DEXA scan",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Diary Training",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Dispense Study Drug",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "ECG (12-Lead)",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Echocardiogram",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Eligibility Assessment",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Endocrine Panel",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "EPO",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Erythroferrone",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "FACIT-Fatigue",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Ferritin",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "FSH",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "GAD-7",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "GDF15",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Genotypic analysis of globin genes",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Haptoglobin",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Height",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Height, Weight, BMI",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Hematology",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "HIV, Hepatitis B & C",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "HRUA",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "Inclusion/Exclusion",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Informed Consent",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Informed Consent/Assent",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Iron Metabolism Panel",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "ISGA",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "ISIS 702843 Administration",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "LGPT",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "Medical and Psychiatric History",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Medical History",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "MIDAS",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "MRI; liver, spleen, and bone marrow",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "NDDI-E",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "NTDT-PRO¬¨¬©",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Ophthalmologic Exam",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "PGI-S",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "PGIC",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Physical and Neurologic Exam",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Physical Examination",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "PK Blood Samples",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "PK Blood Sampling",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Platelet Function Testing",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Pregnancy Test",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Protoporphyrin-IX",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "QOLIE-31",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "QOLIE-AD-48",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "Randomization",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "SF-36",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "sTfR",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Study Drug Compliance Check",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Study Drug Return",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Surgical Assessment",
+    "Type": "Surgical"
+  },
+  {
+    "Assessment": "Surgical Biopsy Procedure",
+    "Type": "Surgical"
+  },
+  {
+    "Assessment": "Tanner Staging",
+    "Type": "Observational"
+  },
+  {
+    "Assessment": "Telephone Assessment",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "TSAT",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "TSQM-9",
+    "Type": "Patient-Reported"
+  },
+  {
+    "Assessment": "Ultrasound; liver and spleen",
+    "Type": "Non-Invasive"
+  },
+  {
+    "Assessment": "Urinalysis",
+    "Type": "Invasive"
+  },
+  {
+    "Assessment": "Vital Signs",
+    "Type": "Non-Invasive"
+  }
+]

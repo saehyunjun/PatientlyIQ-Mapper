@@ -1,0 +1,28 @@
+{
+  "patients": [
+  {
+  "id": 14,
+  "name": "Helen M.",
+  "age": "late-60s",
+  "persona": "APOE4 Carrier",
+  "sentiment": "Entirely Positive",
+  "quote": "The focus on APOE4 makes me feel like I'm understood, after years of feeling like we were an afterthought in Alzheimer's research."
+  },
+  {
+  "id": 15,
+  "name": "William P.",
+  "age": "Mid-60s",
+  "persona": "APOE4 Caregiver",
+  "sentiment": "Mostly Positive",
+  "quote": "While my husband had to stop taking lecanemab during his MCI stage because of side effects, reading the data from their research is giving me hope for our future."
+  },
+  {
+  "id": 16,
+  "name": "Katherine R.",
+  "age": "Mid-60s",
+  "persona": "APOE4 Carrier",
+  "sentiment": "Entirely Positive",
+  "quote": "After all the failures of different studies in the past few years for our Alzheimer’s community, honestly, I’m thrilled to read about anything that’s moving forward to a next phase."
+  }
+  ]
+  }

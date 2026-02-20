@@ -1,0 +1,98 @@
+[
+  {
+    "word": "misdiagnosis",
+    "frequency": 7,
+    "group": "Diagnostic Barrier",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "trial and error",
+    "frequency": 6,
+    "group": "Treatment Frustration",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "biopsy",
+    "frequency": 5,
+    "group": "Diagnostic Tool",
+    "sentiment": "somewhat negative"
+  },
+  {
+    "word": "waitlist",
+    "frequency": 4,
+    "group": "Access to Care",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "chronic",
+    "frequency": 6,
+    "group": "Symptom Experience",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "invisible",
+    "frequency": 4,
+    "group": "Emotional Impact",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "dismissed",
+    "frequency": 3,
+    "group": "Care Experience",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "shock",
+    "frequency": 4,
+    "group": "Alternative Path",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "reflux",
+    "frequency": 5,
+    "group": "Misleading Symptoms",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "biopsy",
+    "frequency": 7,
+    "group": "Clinical Disconnect",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "referral",
+    "frequency": 4,
+    "group": "Access to Care",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "advocate",
+    "frequency": 4,
+    "group": "Patient Empowerment",
+    "sentiment": "somewhat negative"
+  },
+  {
+    "word": "uncertainty",
+    "frequency": 4,
+    "group": "Emotional Burden",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "crazy",
+    "frequency": 4,
+    "group": "Diagnostic Journey",
+    "sentiment": "entirely negative"
+  },
+  {
+    "word": "endless",
+    "frequency": 3,
+    "group": "Long-term Experience",
+    "sentiment": "somewhat negative"
+  },
+  {
+    "word": "gastritis",
+    "frequency": 3,
+    "group": "Misleading Diagnosis",
+    "sentiment": "entirely negative"
+  }
+]
