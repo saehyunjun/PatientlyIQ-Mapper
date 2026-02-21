@@ -10,7 +10,7 @@
   import JourneySidebar        from '$lib/journeymapper2/Journeysidebar.svelte';
   import JourneySidebarContent from '$lib/journeymapper2/JourneySidebarContent.svelte';
 
-  import { STEP_WIDTH, LEFT_AXIS_WIDTH, buildStageColorMap } from '$lib/journeymapper2/journeyConfig.js';
+  import { STEP_WIDTH, LEFT_AXIS_WIDTH, buildStageColorMap, valueToY } from '$lib/journeymapper2/journeyConfig.js';
 
   let scrollEl;
 
@@ -78,6 +78,36 @@
   // ── Stage color map — shared across all chart components ──────────────────
   $: stageColorMap = buildStageColorMap(journeyData);
 
+  // ── Collision offsets — nudge coincident nodes apart ──────────────────────
+  // When two or more metrics share the same Y position at a step, they are
+  // spread symmetrically by JITTER pixels so every node remains visible.
+  const JITTER = 7;
+
+  function computeOffsets(data, metrics) {
+    const numSteps   = data.length;
+    const numMetrics = metrics.length;
+    const offsets    = metrics.map(() => new Array(numSteps).fill(0));
+
+    for (let si = 0; si < numSteps; si++) {
+      const yGroups = new Map();
+      for (let mi = 0; mi < numMetrics; mi++) {
+        const key = Math.round(valueToY(data[si][metrics[mi].key]));
+        if (!yGroups.has(key)) yGroups.set(key, []);
+        yGroups.get(key).push(mi);
+      }
+      for (const group of yGroups.values()) {
+        if (group.length < 2) continue;
+        const half = (group.length - 1) / 2;
+        group.forEach((mi, slot) => {
+          offsets[mi][si] = (slot - half) * JITTER;
+        });
+      }
+    }
+    return offsets;
+  }
+
+  const nodeOffsets = computeOffsets(journeyData, metrics);
+
   // ── Persona definition ─────────────────────────────────────────────────────
   const persona = {
     initials:   'MW',
@@ -135,8 +165,8 @@
         {#each metrics as m}
           <JourneyLine  data={journeyData} metricKey={m.key} color={m.color} label={m.label} />
         {/each}
-        {#each metrics as m}
-          <JourneyNodes data={journeyData} metricKey={m.key} color={m.color} />
+        {#each metrics as m, mi}
+          <JourneyNodes data={journeyData} metricKey={m.key} color={m.color} offsets={nodeOffsets[mi]} />
         {/each}
       </JourneyGrid>
 
@@ -173,7 +203,7 @@
     flex-direction: row;
     align-items: stretch;
     min-height: 100vh;
-    background: #F4EFE5;
+    background: #EDE5D8;
     color: #5A3E28;
   }
 
@@ -191,7 +221,6 @@
     align-items: baseline;
     gap: 12px;
     padding: 10px 16px 8px;
-    background: #EDE5D8;
     border-bottom: 1px solid #DFC3A8;
     flex-shrink: 0;
   }
@@ -217,7 +246,6 @@
     flex: 1;
     overflow-x: auto;
     overflow-y: visible;
-    background: #F4EFE5;
     position: relative;
   }
 </style>
