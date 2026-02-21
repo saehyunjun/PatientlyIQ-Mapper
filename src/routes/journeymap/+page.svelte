@@ -9,6 +9,7 @@
   import JourneyDrawer    from '$lib/journeymapper2/JourneyDrawer.svelte';
   import JourneySidebar        from '$lib/journeymapper2/Journeysidebar.svelte';
   import JourneySidebarContent from '$lib/journeymapper2/JourneySidebarContent.svelte';
+  import PlutchikWheel from '$lib/journeymapper2/Plutchikwheel.svelte';
 
   import { STEP_WIDTH, LEFT_AXIS_WIDTH, buildStageColorMap, valueToY } from '$lib/journeymapper2/journeyConfig.js';
 
@@ -74,6 +75,8 @@
       emotional_state: "1", provider_trust: "3", medical_confidence: "2"
     }
   ];
+
+  
 
   // ── Stage color map — shared across all chart components ──────────────────
   $: stageColorMap = buildStageColorMap(journeyData);
@@ -149,7 +152,9 @@
   </JourneySidebar>
 
   <!-- ── Journey index panel ──────────────────────────────────────────────── -->
+
   <div class="journey-index">
+    <PlutchikWheel  />
 
     <div class="index-header">
       <span class="index-title">Journey Index</span>

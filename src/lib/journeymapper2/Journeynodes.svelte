@@ -22,9 +22,9 @@
     <!-- Inner filled dot -->
     <circle
       {cx} {cy}
-      r={active ? radius * 2.5 : radius * 1.75}
+      r={active ? radius * 2.5 : radius * 1.25}
       fill={color}
-      opacity="0.9"
+      opacity={active ? 0.95 : .425}
     />
     <!-- Selected dotted outer ring -->
     {#if isSelected}

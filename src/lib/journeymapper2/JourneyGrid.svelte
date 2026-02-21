@@ -127,7 +127,6 @@
   }
 
   .axis-label {
-    font-family: 'Space Mono', monospace;
     font-size: 9px;
     letter-spacing: 0.02em;
     user-select: none;
