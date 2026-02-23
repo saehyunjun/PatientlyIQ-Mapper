@@ -1,384 +1,222 @@
 {
     "metrics": [
-      {
-        "key": "emotional_valence",
-        "color": "#9b6bc4",
-        "label": "Emotional Valence"
-      },
-      {
-        "key": "provider_trust",
-        "color": "#3a7fc1",
-        "label": "Trust in Providers"
-      },
-      {
-        "key": "medical_self_efficacy",
-        "color": "#c8902a",
-        "label": "Medical Self-Efficacy"
-      },
-      {
-        "key": "logistical_capacity",
-        "color": "#4a9e7f",
-        "label": "Logistical Capacity"
-      }
+      { "key": "emotional_valence",    "color": "#9b6bc4", "label": "Emotional Valence"     },
+      { "key": "provider_trust",       "color": "#3a7fc1", "label": "Trust in Providers"    },
+      { "key": "medical_self_efficacy","color": "#c8902a", "label": "Medical Self-Efficacy" },
+      { "key": "logistical_capacity",  "color": "#4a9e7f", "label": "Logistical Capacity"   }
     ],
+  
     "personas": [
       {
         "id": "persona_1",
         "type": "patient",
         "profile": {
-          "initials": "MW",
-          "name": "Margaret W.",
-          "role": "Early-Stage Patient",
-          "age": 67,
-          "gender": "Female",
+          "initials":   "MW",
+          "name":       "Margaret W.",
+          "role":       "Early-Stage Patient",
+          "age":        67,
+          "gender":     "Female",
           "occupation": "Retired Teacher",
-          "caregiver": "Adult daughter",
+          "caregiver":  "Adult daughter",
           "preference": "In-person consultations",
-          "diagnosed": "18 months after symptom onset"
+          "diagnosed":  "18 months after symptom onset",
+          "imageFile":  "MargaretW.jpeg"
         },
-        "journey": [
+        "currentState": [
+          { "label": "Motivation",                "value": 0.92, "minLabel": "Avoid changes",  "maxLabel": "Seek improvement" },
+          { "label": "Care coordination level",   "value": 0.65, "minLabel": "Disjointed",     "maxLabel": "Cohesive"         },
+          { "label": "Willingness to accept help","value": 0.83, "minLabel": "Resistant",      "maxLabel": "Willing"          }
+        ],
+        "discussionThemes": [
           {
-            "stage_id": "1",
-            "stage": "Initial Symptoms",
-            "step_id": "1",
-            "step": "Initial Symptom Onset",
-            "sentiment": 1,
-            "plutchik_score": "alarm",
-            "emotional_valence": 3,
-            "provider_trust": 4,
-            "medical_self_efficacy": 2,
-            "logistical_capacity": 3,
-            "step_quote": "Something feels off. I can\u2019t quite explain it, but I know my body \u2014 and this isn\u2019t normal."
+            "label": "Diagnosis",
+            "sentiments": [0.05, 0.1, 0.15, 0.2, 0.1, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.55, 0.6, 0.6, 0.65, 0.65, 0.7, 0.75, 0.8]
           },
           {
-            "stage_id": "1",
-            "stage": "Initial Symptoms",
-            "step_id": "2",
-            "step": "Mild Symptom Improvement",
-            "sentiment": 2,
-            "plutchik_score": "hope",
-            "emotional_valence": 2,
-            "provider_trust": 3,
-            "medical_self_efficacy": 1,
-            "logistical_capacity": 3,
-            "step_quote": "Maybe it was just stress. I feel a little better this week. I don\u2019t want to overreact."
+            "label": "Treatment",
+            "sentiments": [0.05, 0.1, 0.15, 0.2, 0.25, 0.35, 0.4, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8]
           },
           {
-            "stage_id": "2",
-            "stage": "Initial Care",
-            "step_id": "3",
-            "step": "Initial Care",
-            "sentiment": 1,
-            "plutchik_score": "trust",
-            "emotional_valence": -1,
-            "provider_trust": 1,
-            "medical_self_efficacy": -1,
-            "logistical_capacity": 1,
-            "step_quote": "I\u2019m sure the doctor knows best. I just wish I understood what\u2019s actually happening to me."
+            "label": "Day-to-day adaptations",
+            "sentiments": [0.08, 0.2, 0.35, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.82]
           },
           {
-            "stage_id": "2",
-            "stage": "Initial Care",
-            "step_id": "4",
-            "step": "Continued Regression",
-            "sentiment": -1,
-            "plutchik_score": "sadness",
-            "emotional_valence": -2,
-            "provider_trust": -1,
-            "medical_self_efficacy": -2,
-            "logistical_capacity": -1,
-            "step_quote": "It\u2019s getting harder to ignore. I feel like I\u2019m slipping, and no one can tell me why."
+            "label": "Clinical trials",
+            "sentiments": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.6, 0.65, 0.7, 0.75, 0.8]
           },
           {
-            "stage_id": "3",
-            "stage": "Neurology",
-            "step_id": "5",
-            "step": "Referral to Neurologist",
-            "sentiment": 1,
-            "plutchik_score": "anticipation",
-            "emotional_valence": 1,
-            "provider_trust": 2,
-            "medical_self_efficacy": 0,
-            "logistical_capacity": -2,
-            "step_quote": "At least now I\u2019m seeing a specialist. Maybe we\u2019re finally going to get answers."
-          },
-          {
-            "stage_id": "3",
-            "stage": "Neurology",
-            "step_id": "6",
-            "step": "Misdiagnosis",
-            "sentiment": -2,
-            "plutchik_score": "surprise",
-            "emotional_valence": -3,
-            "provider_trust": -2,
-            "medical_self_efficacy": -1,
-            "logistical_capacity": -3,
-            "step_quote": "How could they get it wrong? I trusted them. Now I feel like we\u2019re back at the beginning."
-          },
-          {
-            "stage_id": "4",
-            "stage": "Second Opinion",
-            "step_id": "7",
-            "step": "Second Opinion",
-            "sentiment": 1,
-            "plutchik_score": "hope",
-            "emotional_valence": 2,
-            "provider_trust": 1,
-            "medical_self_efficacy": 2,
-            "logistical_capacity": -1,
-            "step_quote": "This doctor seems different. She\u2019s really listening. Maybe this time we\u2019ll figure it out."
-          },
-          {
-            "stage_id": "4",
-            "stage": "Diagnosis",
-            "step_id": "8",
-            "step": "Parkinson's Diagnosis",
-            "sentiment": -1,
-            "plutchik_score": "grief",
-            "emotional_valence": -3,
-            "provider_trust": -1,
-            "medical_self_efficacy": -4,
-            "logistical_capacity": -4,
-            "step_quote": "Parkinson\u2019s. I knew it might be something serious, but hearing it out loud still feels devastating."
-          },
-          {
-            "stage_id": "5",
-            "stage": "Community",
-            "step_id": "9",
-            "step": "Joining Online Communities",
-            "sentiment": 2,
-            "plutchik_score": "joy",
-            "emotional_valence": 3,
-            "provider_trust": 2,
-            "medical_self_efficacy": 3,
-            "logistical_capacity": 2,
-            "step_quote": "Reading other people\u2019s stories makes me feel less alone. They understand what this feels like."
-          },
-          {
-            "stage_id": "6",
-            "stage": "Trials",
-            "step_id": "10",
-            "step": "Choosing Between Trials",
-            "sentiment": 1,
-            "plutchik_score": "anticipation",
-            "emotional_valence": 1,
-            "provider_trust": 3,
-            "medical_self_efficacy": 2,
-            "logistical_capacity": -2,
-            "step_quote": "I want to do something proactive. If a trial might help, I need to at least consider it."
+            "label": "Speech/Physical therapy",
+            "sentiments": [0.1, 0.2, 0.45, 0.5, 0.5, 0.55, 0.6, 0.65, 0.75, 0.8]
           }
         ],
-        "current_state": {
-          "motivation": 8,
-          "care_coordination_level": 6,
-          "willingness_to_accept_help": 8
-        },
-        "discussion_themes": {
-          "Diagnosis": {
-            "negative": 6,
-            "neutral": 3,
-            "positive": 1
+        "journey": [
+          {
+            "stage_id": "1", "stage": "Initial Symptoms",
+            "step_id": "1",  "step":  "Initial Symptom Onset",
+            "sentiment": 1,  "plutchik_score": "alarm",
+            "emotional_valence": 3,  "provider_trust": 4,  "medical_self_efficacy": 2,  "logistical_capacity": 3
           },
-          "Treatment": {
-            "negative": 5,
-            "neutral": 3,
-            "positive": 2
+          {
+            "stage_id": "1", "stage": "Initial Symptoms",
+            "step_id": "2",  "step":  "Mild Symptom Improvement",
+            "sentiment": 2,  "plutchik_score": "hope",
+            "emotional_valence": 2,  "provider_trust": 3,  "medical_self_efficacy": 1,  "logistical_capacity": 3
           },
-          "Day-to-day adaptations": {
-            "negative": 3,
-            "neutral": 3,
-            "positive": 4
+          {
+            "stage_id": "2", "stage": "Initial Care",
+            "step_id": "3",  "step":  "Initial Care",
+            "sentiment": 1,  "plutchik_score": "trust",
+            "emotional_valence": -1, "provider_trust": 1,  "medical_self_efficacy": -1, "logistical_capacity": 1
           },
-          "Clinical trials": {
-            "negative": 4,
-            "neutral": 2,
-            "positive": 4
+          {
+            "stage_id": "2", "stage": "Initial Care",
+            "step_id": "4",  "step":  "Continued Regression",
+            "sentiment": -1, "plutchik_score": "sadness",
+            "emotional_valence": -2, "provider_trust": -1, "medical_self_efficacy": -2, "logistical_capacity": -1
           },
-          "Speech/Physical therapy": {
-            "negative": 2,
-            "neutral": 4,
-            "positive": 4
+          {
+            "stage_id": "3", "stage": "Neurology",
+            "step_id": "5",  "step":  "Referral to Neurologist",
+            "sentiment": 1,  "plutchik_score": "anticipation",
+            "emotional_valence": 1,  "provider_trust": 2,  "medical_self_efficacy": 0,  "logistical_capacity": -2
+          },
+          {
+            "stage_id": "3", "stage": "Neurology",
+            "step_id": "6",  "step":  "Misdiagnosis",
+            "sentiment": -2, "plutchik_score": "surprise",
+            "emotional_valence": -3, "provider_trust": -2, "medical_self_efficacy": -1, "logistical_capacity": -3
+          },
+          {
+            "stage_id": "4", "stage": "Second Opinion",
+            "step_id": "7",  "step":  "Second Opinion",
+            "sentiment": 1,  "plutchik_score": "hope",
+            "emotional_valence": 2,  "provider_trust": 1,  "medical_self_efficacy": 2,  "logistical_capacity": -1
+          },
+          {
+            "stage_id": "4", "stage": "Diagnosis",
+            "step_id": "8",  "step":  "Parkinson's Diagnosis",
+            "sentiment": -1, "plutchik_score": "grief",
+            "emotional_valence": -3, "provider_trust": -1, "medical_self_efficacy": -4, "logistical_capacity": -4
+          },
+          {
+            "stage_id": "5", "stage": "Community",
+            "step_id": "9",  "step":  "Joining Online Communities",
+            "sentiment": 2,  "plutchik_score": "joy",
+            "emotional_valence": 3,  "provider_trust": 2,  "medical_self_efficacy": 3,  "logistical_capacity": 2
+          },
+          {
+            "stage_id": "6", "stage": "Trials",
+            "step_id": "10", "step":  "Choosing Between Trials",
+            "sentiment": 1,  "plutchik_score": "anticipation",
+            "emotional_valence": 1,  "provider_trust": 3,  "medical_self_efficacy": 2,  "logistical_capacity": -2
           }
-        }
+        ]
       },
+  
       {
         "id": "persona_2",
         "type": "caregiver",
         "profile": {
-          "initials": "DW",
-          "name": "David W.",
-          "role": "Primary Caregiver",
-          "age": 42,
-          "gender": "Male",
+          "initials":   "DW",
+          "name":       "David W.",
+          "role":       "Primary Caregiver",
+          "age":        42,
+          "gender":     "Male",
           "occupation": "Software Engineer",
-          "caregiver": "Self (son-in-law)",
+          "caregiver":  "Self (son-in-law)",
           "preference": "Telehealth & online resources",
-          "diagnosed": "Learned at time of patient diagnosis"
+          "diagnosed":  "Learned at time of patient diagnosis",
+          "imageFile":  "DavidW.jpeg"
         },
-        "journey": [
+        "currentState": [
+          { "label": "Motivation",                "value": 0.78, "minLabel": "Avoid changes",  "maxLabel": "Seek improvement" },
+          { "label": "Care coordination level",   "value": 0.55, "minLabel": "Disjointed",     "maxLabel": "Cohesive"         },
+          { "label": "Willingness to accept help","value": 0.62, "minLabel": "Resistant",      "maxLabel": "Willing"          }
+        ],
+        "discussionThemes": [
           {
-            "stage_id": "1",
-            "stage": "Initial Symptoms",
-            "step_id": "1",
-            "step": "Initial Symptom Onset",
-            "sentiment": -1,
-            "plutchik_score": "fear",
-            "emotional_valence": -2,
-            "provider_trust": 2,
-            "medical_self_efficacy": 1,
-            "logistical_capacity": 2,
-            "step_quote": "I\u2019m worried. She says it\u2019s nothing, but I can see something isn\u2019t right."
+            "label": "Diagnosis",
+            "sentiments": [0.05, 0.08, 0.12, 0.15, 0.2, 0.25, 0.4, 0.5, 0.55, 0.6, 0.65, 0.7]
           },
           {
-            "stage_id": "1",
-            "stage": "Initial Symptoms",
-            "step_id": "2",
-            "step": "Mild Symptom Improvement",
-            "sentiment": 1,
-            "plutchik_score": "hope",
-            "emotional_valence": 1,
-            "provider_trust": 2,
-            "medical_self_efficacy": 1,
-            "logistical_capacity": 2,
-            "step_quote": "Maybe we caught it early. If things are improving, maybe we don\u2019t need to panic yet."
+            "label": "Treatment",
+            "sentiments": [0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.65, 0.7]
           },
           {
-            "stage_id": "2",
-            "stage": "Initial Care",
-            "step_id": "3",
-            "step": "Initial Care",
-            "sentiment": 0,
-            "plutchik_score": "anticipation",
-            "emotional_valence": 0,
-            "provider_trust": 2,
-            "medical_self_efficacy": 0,
-            "logistical_capacity": 0,
-            "step_quote": "Okay, what\u2019s the plan? I need to understand the next steps and what we should be tracking."
+            "label": "Day-to-day adaptations",
+            "sentiments": [0.1, 0.25, 0.4, 0.5, 0.55, 0.6, 0.65, 0.7]
           },
           {
-            "stage_id": "2",
-            "stage": "Initial Care",
-            "step_id": "4",
-            "step": "Continued Regression",
-            "sentiment": -2,
-            "plutchik_score": "sadness",
-            "emotional_valence": -3,
-            "provider_trust": -1,
-            "medical_self_efficacy": -1,
-            "logistical_capacity": -2,
-            "step_quote": "This isn\u2019t getting better. I feel like we\u2019re losing time and no one is taking it seriously."
+            "label": "Clinical trials",
+            "sentiments": [0.05, 0.1, 0.15, 0.35, 0.55, 0.65, 0.7]
           },
           {
-            "stage_id": "3",
-            "stage": "Neurology",
-            "step_id": "5",
-            "step": "Referral to Neurologist",
-            "sentiment": 2,
-            "plutchik_score": "anticipation",
-            "emotional_valence": 2,
-            "provider_trust": 3,
-            "medical_self_efficacy": 1,
-            "logistical_capacity": -1,
-            "step_quote": "Finally \u2014 someone who specializes in this. I\u2019m hopeful we\u2019ll get real clarity now."
-          },
-          {
-            "stage_id": "3",
-            "stage": "Neurology",
-            "step_id": "6",
-            "step": "Misdiagnosis",
-            "sentiment": -3,
-            "plutchik_score": "outrage",
-            "emotional_valence": -4,
-            "provider_trust": -3,
-            "medical_self_efficacy": -2,
-            "logistical_capacity": -4,
-            "step_quote": "This is unacceptable. We trusted the system, and now we\u2019ve lost months."
-          },
-          {
-            "stage_id": "4",
-            "stage": "Second Opinion",
-            "step_id": "7",
-            "step": "Second Opinion",
-            "sentiment": 1,
-            "plutchik_score": "hope",
-            "emotional_valence": 1,
-            "provider_trust": 2,
-            "medical_self_efficacy": 2,
-            "logistical_capacity": -1,
-            "step_quote": "I\u2019m willing to keep pushing. If it takes another opinion, we\u2019ll do it."
-          },
-          {
-            "stage_id": "4",
-            "stage": "Diagnosis",
-            "step_id": "8",
-            "step": "Parkinson's Diagnosis",
-            "sentiment": -2,
-            "plutchik_score": "grief",
-            "emotional_valence": -4,
-            "provider_trust": 0,
-            "medical_self_efficacy": -3,
-            "logistical_capacity": -5,
-            "step_quote": "I knew it was serious, but seeing the diagnosis in writing makes it real \u2014 and overwhelming."
-          },
-          {
-            "stage_id": "5",
-            "stage": "Community",
-            "step_id": "9",
-            "step": "Joining Online Communities",
-            "sentiment": 2,
-            "plutchik_score": "joy",
-            "emotional_valence": 2,
-            "provider_trust": 2,
-            "medical_self_efficacy": 4,
-            "logistical_capacity": 3,
-            "step_quote": "The online groups are a lifeline. Other caregivers have already faced the questions I\u2019m just starting to ask."
-          },
-          {
-            "stage_id": "6",
-            "stage": "Trials",
-            "step_id": "10",
-            "step": "Choosing Between Trials",
-            "sentiment": 0,
-            "plutchik_score": "anticipation",
-            "emotional_valence": 0,
-            "provider_trust": 2,
-            "medical_self_efficacy": 3,
-            "logistical_capacity": -3,
-            "step_quote": "Trials sound promising, but I need to know if we can realistically manage the logistics."
+            "label": "Caregiver burnout",
+            "sentiments": [0.1, 0.1, 0.15, 0.2, 0.35, 0.5, 0.55, 0.6]
           }
         ],
-        "current_state": {
-          "motivation": 9,
-          "care_coordination_level": 5,
-          "willingness_to_accept_help": 7
-        },
-        "discussion_themes": {
-          "Diagnosis": {
-            "negative": 7,
-            "neutral": 2,
-            "positive": 1
+        "journey": [
+          {
+            "stage_id": "1", "stage": "Initial Symptoms",
+            "step_id": "1",  "step":  "Initial Symptom Onset",
+            "sentiment": -1, "plutchik_score": "fear",
+            "emotional_valence": -2, "provider_trust": 2,  "medical_self_efficacy": 1,  "logistical_capacity": 2
           },
-          "Treatment": {
-            "negative": 6,
-            "neutral": 2,
-            "positive": 2
+          {
+            "stage_id": "1", "stage": "Initial Symptoms",
+            "step_id": "2",  "step":  "Mild Symptom Improvement",
+            "sentiment": 1,  "plutchik_score": "hope",
+            "emotional_valence": 1,  "provider_trust": 2,  "medical_self_efficacy": 1,  "logistical_capacity": 2
           },
-          "Day-to-day adaptations": {
-            "negative": 4,
-            "neutral": 2,
-            "positive": 4
+          {
+            "stage_id": "2", "stage": "Initial Care",
+            "step_id": "3",  "step":  "Initial Care",
+            "sentiment": 0,  "plutchik_score": "anticipation",
+            "emotional_valence": 0,  "provider_trust": 2,  "medical_self_efficacy": 0,  "logistical_capacity": 0
           },
-          "Clinical trials": {
-            "negative": 5,
-            "neutral": 2,
-            "positive": 3
+          {
+            "stage_id": "2", "stage": "Initial Care",
+            "step_id": "4",  "step":  "Continued Regression",
+            "sentiment": -2, "plutchik_score": "sadness",
+            "emotional_valence": -3, "provider_trust": -1, "medical_self_efficacy": -1, "logistical_capacity": -2
           },
-          "Speech/Physical therapy": {
-            "negative": 3,
-            "neutral": 3,
-            "positive": 4
+          {
+            "stage_id": "3", "stage": "Neurology",
+            "step_id": "5",  "step":  "Referral to Neurologist",
+            "sentiment": 2,  "plutchik_score": "anticipation",
+            "emotional_valence": 2,  "provider_trust": 3,  "medical_self_efficacy": 1,  "logistical_capacity": -1
+          },
+          {
+            "stage_id": "3", "stage": "Neurology",
+            "step_id": "6",  "step":  "Misdiagnosis",
+            "sentiment": -3, "plutchik_score": "outrage",
+            "emotional_valence": -4, "provider_trust": -3, "medical_self_efficacy": -2, "logistical_capacity": -4
+          },
+          {
+            "stage_id": "4", "stage": "Second Opinion",
+            "step_id": "7",  "step":  "Second Opinion",
+            "sentiment": 1,  "plutchik_score": "hope",
+            "emotional_valence": 1,  "provider_trust": 2,  "medical_self_efficacy": 2,  "logistical_capacity": -1
+          },
+          {
+            "stage_id": "4", "stage": "Diagnosis",
+            "step_id": "8",  "step":  "Parkinson's Diagnosis",
+            "sentiment": -2, "plutchik_score": "grief",
+            "emotional_valence": -4, "provider_trust": 0,  "medical_self_efficacy": -3, "logistical_capacity": -5
+          },
+          {
+            "stage_id": "5", "stage": "Community",
+            "step_id": "9",  "step":  "Joining Online Communities",
+            "sentiment": 2,  "plutchik_score": "joy",
+            "emotional_valence": 2,  "provider_trust": 2,  "medical_self_efficacy": 4,  "logistical_capacity": 3
+          },
+          {
+            "stage_id": "6", "stage": "Trials",
+            "step_id": "10", "step":  "Choosing Between Trials",
+            "sentiment": 0,  "plutchik_score": "anticipation",
+            "emotional_valence": 0,  "provider_trust": 2,  "medical_self_efficacy": 3,  "logistical_capacity": -3
           }
-        }
+        ]
       }
     ]
   }

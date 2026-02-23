@@ -38,7 +38,7 @@
   }
 const STEP_LABEL_HEIGHT = 220;
 const STAGE_BAND_HEIGHT = 32;
-const SVG_HEIGHT = STEP_LABEL_HEIGHT + STAGE_BAND_HEIGHT * 1.5;
+const SVG_HEIGHT = STEP_LABEL_HEIGHT + STAGE_BAND_HEIGHT;
 </script>
 
 <svg width={width} height={SVG_HEIGHT} class="stages-svg">

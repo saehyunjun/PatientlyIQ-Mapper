@@ -41,9 +41,6 @@
   $: metricLineOpacity  = anyActive ? 0.88 : 0.22;
 </script>
 
-<div class="header py-2 px-2 bg-[#F9564E]">
-<h2 class="text-yellow-50">Journey Index</h2>
-</div>
 
 <svg
   width={width}

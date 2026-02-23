@@ -1,101 +1,108 @@
 <script>
-  import JourneyGrid       from '$lib/journeymapper2/JourneyGrid.svelte';
-  import JourneyLine       from '$lib/journeymapper2/JourneyLine.svelte';
-  import JourneyNodes      from '$lib/journeymapper2/JourneyNodes.svelte';
-  import JourneyLegend     from '$lib/journeymapper2/JourneyLegend.svelte';
-  import JourneyStages     from '$lib/journeymapper2/JourneyStages.svelte';
-  import JourneySentiment  from '$lib/journeymapper2/JourneySentiment.svelte';
-  import JourneyTooltip    from '$lib/journeymapper2/JourneyTooltip.svelte';
-  import JourneyDrawer     from '$lib/journeymapper2/JourneyDrawer.svelte';
-  import StepDetailContent from '$lib/journeymapper2/StepDetailContent.svelte';
-  import PlutchikContent   from '$lib/journeymapper2/PlutchikContent.svelte';
+  import JourneyGrid          from '$lib/journeymapper2/JourneyGrid.svelte';
+  import JourneyLine          from '$lib/journeymapper2/JourneyLine.svelte';
+  import JourneyNodes         from '$lib/journeymapper2/JourneyNodes.svelte';
+  import JourneyLegend        from '$lib/journeymapper2/JourneyLegend.svelte';
+  import JourneyStages        from '$lib/journeymapper2/JourneyStages.svelte';
+  import JourneySentiment     from '$lib/journeymapper2/JourneySentiment.svelte';
+  import JourneyTooltip       from '$lib/journeymapper2/JourneyTooltip.svelte';
+  import JourneyDrawer        from '$lib/journeymapper2/JourneyDrawer.svelte';
+  import StepDetailContent    from '$lib/journeymapper2/StepDetailContent.svelte';
+  import PlutchikContent      from '$lib/journeymapper2/PlutchikContent.svelte';
+  import PersonaDetailContent from '$lib/journeymapper2/PersonaDetailContent.svelte';
 
   import { STEP_WIDTH, LEFT_AXIS_WIDTH, valueToY } from '$lib/journeymapper2/journeyConfig.js';
-  import { hoveredIndex, selectedIndex } from '$lib/journeymapper2/journeyStore.js';
-
+  import { selectedIndex } from '$lib/journeymapper2/journeyStore.js';
   import personaFile from '$lib/journeymapper2/journeyPersonas.json';
 
-  // ── Data from JSON ──────────────────────────────────────────────────────────
   const { metrics, personas } = personaFile;
 
-  // ── Active persona ──────────────────────────────────────────────────────────
+  // ── Active persona ────────────────────────────────────────────────────
   let activePersonaId = personas[0].id;
   $: activePersona  = personas.find(p => p.id === activePersonaId);
   $: journeyData    = activePersona.journey;
   $: personaProfile = activePersona.profile;
 
-  // ── Line opacity — dim metrics at rest, restore on any column interaction ───
-  $: lineOpacity = $hoveredIndex >= 0 || $selectedIndex >= 0 ? 0.9 : 0.22;
-
-  // ── Collision offsets — nudge coincident nodes apart vertically ─────────────
+  // ── Jitter offsets for coincident nodes ──────────────────────────────
   const JITTER = 7;
 
-  function computeOffsets(data, metrics) {
-    const numSteps   = data.length;
-    const numMetrics = metrics.length;
-    const offsets    = metrics.map(() => new Array(numSteps).fill(0));
-
-    for (let si = 0; si < numSteps; si++) {
-      const yGroups = new Map();
-      for (let mi = 0; mi < numMetrics; mi++) {
-        const key = Math.round(valueToY(data[si][metrics[mi].key]));
-        if (!yGroups.has(key)) yGroups.set(key, []);
-        yGroups.get(key).push(mi);
+  function computeOffsets(data, mets) {
+    const ns = data.length, nm = mets.length;
+    const offs = mets.map(() => new Array(ns).fill(0));
+    for (let si = 0; si < ns; si++) {
+      const g = new Map();
+      for (let mi = 0; mi < nm; mi++) {
+        const key = Math.round(valueToY(data[si][mets[mi].key]));
+        if (!g.has(key)) g.set(key, []);
+        g.get(key).push(mi);
       }
-      for (const group of yGroups.values()) {
-        if (group.length < 2) continue;
-        const half = (group.length - 1) / 2;
-        group.forEach((mi, slot) => { offsets[mi][si] = (slot - half) * JITTER; });
+      for (const grp of g.values()) {
+        if (grp.length < 2) continue;
+        const half = (grp.length - 1) / 2;
+        grp.forEach((mi, slot) => { offs[mi][si] = (slot - half) * JITTER; });
       }
     }
-    return offsets;
+    return offs;
   }
 
   $: nodeOffsets = computeOffsets(journeyData, metrics);
+
+  // ── Drawer state: 'step' | 'plutchik' | 'persona' | null ─────────────
+  let drawerMode = null;
+  $: drawerOpen = drawerMode !== null;
+
+  // Auto-open step drawer when a step is selected
+  $: if ($selectedIndex >= 0 && drawerMode !== 'step') drawerMode = 'step';
 
   function switchPersona(id) {
     activePersonaId = id;
     selectedIndex.set(-1);
     if (drawerMode === 'step') drawerMode = null;
+    // If persona drawer is open, stay open — content updates reactively
   }
 
-  // ── Drawer state ────────────────────────────────────────────────────────────
-  let drawerMode = null; // 'step' | 'plutchik' | null
-  $: drawerOpen = drawerMode !== null;
-
-  $: if ($selectedIndex >= 0 && drawerMode !== 'step') drawerMode = 'step';
+  function openPersonaDrawer() {
+    selectedIndex.set(-1);
+    drawerMode = drawerMode === 'persona' ? null : 'persona';
+  }
 
   function handleDrawerClose() {
     drawerMode = null;
     selectedIndex.set(-1);
   }
 
-  $: drawerEyebrow = drawerMode === 'plutchik'
-    ? 'Methodology'
-    : journeyData[$selectedIndex]?.stage ?? '';
+  $: drawerEyebrow =
+    drawerMode === 'plutchik' ? 'Methodology' :
+    drawerMode === 'persona'  ? (activePersona.type.charAt(0).toUpperCase() + activePersona.type.slice(1)) :
+    journeyData[$selectedIndex]?.stage ?? '';
 
-  $: drawerTitle = drawerMode === 'plutchik'
-    ? "Plutchik's Wheel of Emotions"
-    : drawerMode === 'step' && journeyData[$selectedIndex]
-      ? `${$selectedIndex + 1} / ${journeyData.length}`
-      : '';
+  $: drawerTitle =
+    drawerMode === 'plutchik' ? "Plutchik's Wheel of Emotions" :
+    drawerMode === 'persona'  ? activePersona.profile.name :
+    drawerMode === 'step' && journeyData[$selectedIndex]
+      ? `${$selectedIndex + 1} / ${journeyData.length}` : '';
+
+  $: drawerWidth = drawerMode === 'persona' ? 460 : 420;
+
+  // ── Tab photo error tracking ──────────────────────────────────────────
+  let tabImgError = {};
+  let stripImgError = false;
 
   let scrollEl;
 </script>
 
 <div class="journey-wrapper">
 
-  <!-- ── Top navigation bar ───────────────────────────────────────────────── -->
+  <!-- ── Nav bar ──────────────────────────────────────────────────────── -->
   <nav class="journey-nav">
 
-    <!-- Left: page identity -->
     <div class="nav-left">
       <span class="nav-title">Journey Index</span>
       <span class="nav-divider" aria-hidden="true" />
       <JourneyLegend items={metrics} />
     </div>
 
-    <!-- Centre: persona tabs -->
+    <!-- Persona switcher tabs -->
     <div class="nav-personas">
       {#each personas as p}
         <button
@@ -104,7 +111,18 @@
           on:click={() => switchPersona(p.id)}
           aria-pressed={p.id === activePersonaId}
         >
-          <span class="tab-avatar">{p.profile.initials}</span>
+          <span class="tab-avatar-wrap">
+            {#if !tabImgError[p.id]}
+              <img
+                src="/assets/profiles/{p.profile.imageFile}"
+                alt={p.profile.name}
+                class="tab-photo"
+                on:error={() => { tabImgError[p.id] = true; tabImgError = { ...tabImgError }; }}
+              />
+            {:else}
+              <span class="tab-initials">{p.profile.initials}</span>
+            {/if}
+          </span>
           <span class="tab-meta">
             <span class="tab-name">{p.profile.name}</span>
             <span class="tab-type">{p.type}</span>
@@ -113,15 +131,11 @@
       {/each}
     </div>
 
-    <!-- Right: actions -->
     <div class="nav-right">
       <button
         class="plutchik-btn"
         class:plutchik-btn--active={drawerMode === 'plutchik'}
-        on:click={() => {
-          drawerMode = drawerMode === 'plutchik' ? null : 'plutchik';
-          selectedIndex.set(-1);
-        }}
+        on:click={() => { drawerMode = drawerMode === 'plutchik' ? null : 'plutchik'; selectedIndex.set(-1); }}
       >
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
           <circle cx="6"    cy="6"    r="1.5"  fill="currentColor" opacity="0.9"/>
@@ -140,14 +154,36 @@
 
   </nav>
 
-  <!-- ── Active persona info strip ────────────────────────────────────────── -->
-  <div class="persona-strip">
-    <div class="strip-avatar">{personaProfile.initials}</div>
+  <!-- ── Persona strip — CLICKABLE ──────────────────────────────────────── -->
+  <button
+    class="persona-strip"
+    class:persona-strip--open={drawerMode === 'persona'}
+    on:click={openPersonaDrawer}
+    aria-label="Open {personaProfile.name} persona profile"
+  >
+    <!-- Photo / fallback -->
+    <div class="strip-photo-ring">
+      {#if !stripImgError}
+        <img
+          src="/assets/profiles/{personaProfile.imageFile}"
+          alt={personaProfile.name}
+          class="strip-photo"
+          on:error={() => stripImgError = true}
+        />
+      {:else}
+        <div class="strip-initials">{personaProfile.initials}</div>
+      {/if}
+    </div>
+
+    <!-- Name / role -->
     <div class="strip-name-block">
       <span class="strip-name">{personaProfile.name}</span>
       <span class="strip-role">{personaProfile.role}</span>
     </div>
+
     <div class="strip-divider" aria-hidden="true" />
+
+    <!-- Quick-look fields -->
     {#each [
       ['Age',        personaProfile.age],
       ['Occupation', personaProfile.occupation],
@@ -159,44 +195,26 @@
         <span class="strip-val">{val}</span>
       </div>
     {/each}
-  </div>
 
-  <!-- ── Chart area ────────────────────────────────────────────────────────── -->
+    <!-- View-profile cue -->
+    <div class="strip-cue" aria-hidden="true">
+      <svg width="11" height="11" viewBox="0 0 11 11" fill="none">
+        <path d="M1.5 5.5h8M5.5 1.5l4 4-4 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Profile
+    </div>
+  </button>
+
+  <!-- ── Chart area ────────────────────────────────────────────────────── -->
   <div class="journey-index">
     <div class="shared-scroll" bind:this={scrollEl}>
       <JourneyGrid data={journeyData}>
-
-        <!-- Sentiment line — always full opacity, renders below metric lines -->
-        <JourneyLine
-        data={journeyData}
-        metricKey="sentiment"
-        label="Overall Sentiment"
-        opacity={1}
-        useGradient={true}
-      />
-
-        <!-- Metric lines — dim at rest, brighten on column hover/select -->
         {#each metrics as m}
-          <JourneyLine
-            data={journeyData}
-            metricKey={m.key}
-            color={m.color}
-            label={m.label}
-            opacity={lineOpacity}
-          />
+          <JourneyLine  data={journeyData} metricKey={m.key} color={m.color} label={m.label} />
         {/each}
-
-        <!-- Nodes always render at full interactive opacity -->
         {#each metrics as m, mi}
-        <JourneyNodes
-          data={journeyData}
-          metricKey={m.key}
-          color={m.color}
-          offsets={nodeOffsets[mi]}
-          opacity={lineOpacity}
-        />
-      {/each}
-
+          <JourneyNodes data={journeyData} metricKey={m.key} color={m.color} offsets={nodeOffsets[mi]} />
+        {/each}
       </JourneyGrid>
       <JourneyStages data={journeyData} />
       <JourneySentiment data={journeyData} />
@@ -212,17 +230,20 @@
 
 </div>
 
-<!-- ── Single shared drawer ────────────────────────────────────────────────── -->
+<!-- ── Shared drawer ──────────────────────────────────────────────────── -->
 <JourneyDrawer
   bind:open={drawerOpen}
   eyebrow={drawerEyebrow}
   title={drawerTitle}
+  width={drawerWidth}
   on:close={handleDrawerClose}
 >
   {#if drawerMode === 'step'}
     <StepDetailContent data={journeyData} metrics={metrics} />
   {:else if drawerMode === 'plutchik'}
     <PlutchikContent />
+  {:else if drawerMode === 'persona'}
+    <PersonaDetailContent persona={activePersona} />
   {/if}
 
   <svelte:fragment slot="footer">
@@ -264,7 +285,14 @@
       <span class="cite">
         Plutchik, R. (1980). <em>Emotion: A Psychoevolutionary Synthesis.</em> Harper & Row.
       </span>
-      <button class="cite-close-btn" on:click={handleDrawerClose}>Close</button>
+      <button class="close-btn" on:click={handleDrawerClose}>Close</button>
+
+    {:else if drawerMode === 'persona'}
+      <span class="persona-footer-note">
+        {activePersona.journey.length} steps ·
+        {[...new Set(activePersona.journey.map(d => d.stage_id))].length} stages
+      </span>
+      <button class="close-btn" on:click={handleDrawerClose}>Close</button>
     {/if}
   </svelte:fragment>
 </JourneyDrawer>
@@ -275,230 +303,164 @@
   :global(body) { background: #F4EFE5; margin: 0; padding: 0; }
 
   .journey-wrapper {
-    display: flex;
-    flex-direction: column;
-    background: #F4EFE5;
-    color: #5A3E28;
-    min-height: 100vh;
+    display: flex; flex-direction: column;
+    background: #F4EFE5; color: #5A3E28; min-height: 100vh;
   }
 
-  /* ── Navigation bar ─────────────────────────────────────────── */
+  /* ── Nav ─────────────────────────────────────────────────────────────── */
   .journey-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    gap: 0;
-    height: 52px;
-    background: #EDE5D8;
-    border-bottom: 1px solid #DFC3A8;
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center;
+    height: 52px; background: #EDE5D8; border-bottom: 1px solid #DFC3A8;
     padding: 0 16px 0 20px;
   }
 
-  /* Left: title + legend */
-  .nav-left {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-shrink: 0;
-  }
+  .nav-left { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
 
   .nav-title {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #7A5A3A;
-    white-space: nowrap;
+    font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase; color: #7A5A3A; white-space: nowrap;
   }
 
-  .nav-divider {
-    width: 1px;
-    height: 20px;
-    background: #DFC3A8;
-    flex-shrink: 0;
-  }
+  .nav-divider { width: 1px; height: 20px; background: #DFC3A8; flex-shrink: 0; }
 
-  /* Centre: persona tabs — flex-grows to fill remaining space */
+  /* Persona tabs */
   .nav-personas {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    flex: 1;
-    justify-content: center;
-    padding: 0 16px;
+    display: flex; align-items: center; gap: 4px;
+    flex: 1; justify-content: center; padding: 0 16px;
   }
 
   .persona-tab {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 5px 12px 5px 7px;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 3px;
-    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    padding: 5px 12px 5px 6px;
+    background: transparent; border: 1px solid transparent; border-radius: 3px;
+    cursor: pointer; white-space: nowrap;
     transition: background 0.15s, border-color 0.15s;
-    white-space: nowrap;
   }
 
-  .persona-tab:hover {
-    background: #F4EFE5;
-    border-color: #DFC3A8;
-  }
+  .persona-tab:hover { background: #F4EFE5; border-color: #DFC3A8; }
 
   .persona-tab--active {
-    background: #F4EFE5;
-    border-color: #C4956A;
+    background: #F4EFE5; border-color: #C4956A;
     box-shadow: 0 1px 3px rgba(90,62,40,0.08);
   }
 
-  .tab-avatar {
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    background: #DFC3A8;
-    color: #5A3E28;
-    font-family: 'Space Mono', monospace;
-    font-size: 8px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: background 0.15s, color 0.15s;
+  .tab-avatar-wrap {
+    width: 26px; height: 26px; border-radius: 50%; overflow: hidden;
+    border: 1.5px solid #DFC3A8; flex-shrink: 0;
+    background: #DFC3A8; transition: border-color 0.15s;
   }
 
-  .persona-tab--active .tab-avatar {
-    background: #C4956A;
-    color: #F4EFE5;
+  .persona-tab--active .tab-avatar-wrap { border-color: #C4956A; }
+
+  .tab-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .tab-initials {
+    width: 100%; height: 100%; background: #C4956A; color: #F4EFE5;
+    font-family: 'Space Mono', monospace; font-size: 8px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
   }
 
-  .tab-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    min-width: 0;
-  }
+  .tab-meta { display: flex; flex-direction: column; gap: 1px; }
 
   .tab-name {
-    font-family: 'Space Mono', monospace;
-    font-size: 9px;
-    font-weight: 700;
-    color: #5A3E28;
-    line-height: 1.2;
+    font-family: 'Space Mono', monospace; font-size: 9px; font-weight: 700;
+    color: #5A3E28; line-height: 1.2;
   }
 
   .tab-type {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: #A08060;
-    line-height: 1.2;
+    font-family: 'DM Sans', sans-serif; font-size: 8px;
+    text-transform: uppercase; letter-spacing: 0.08em; color: #A08060;
   }
 
-  /* Right: action buttons */
-  .nav-right {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-shrink: 0;
-  }
+  .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-  /* ── About Plutchik button ──────────────────────────────────── */
   .plutchik-btn {
     display: flex; align-items: center; gap: 6px;
-    font-family: 'Space Mono', monospace;
-    font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase;
-    color: #A08060; background: #F4EFE5;
-    border: 1px solid #DFC3A8; border-radius: 2px;
-    padding: 5px 10px; cursor: pointer;
+    font-family: 'Space Mono', monospace; font-size: 9px;
+    letter-spacing: 0.07em; text-transform: uppercase;
+    color: #A08060; background: #F4EFE5; border: 1px solid #DFC3A8; border-radius: 2px;
+    padding: 5px 10px; cursor: pointer; white-space: nowrap;
     transition: background 0.15s, color 0.15s, border-color 0.15s;
-    white-space: nowrap;
   }
 
   .plutchik-btn:hover   { background: #DFC3A8; color: #5A3E28; border-color: #C4956A; }
   .plutchik-btn--active { background: #C4956A; color: #F4EFE5; border-color: #C4956A; }
 
-  /* ── Persona info strip ─────────────────────────────────────── */
+  /* ── Persona strip ───────────────────────────────────────────────────── */
   .persona-strip {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    padding: 8px 20px;
-    background: #F4EFE5;
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; padding: 8px 20px;
+    background: #F4EFE5; border: none;
     border-bottom: 1px solid #DFC3A8;
+    cursor: pointer; text-align: left;
+    transition: background 0.14s;
     flex-wrap: wrap;
   }
 
-  .strip-avatar {
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    background: #C4956A; color: #F4EFE5;
-    font-family: 'Space Mono', monospace;
-    font-size: 9px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
+  .persona-strip:hover { background: #EDE5D8; }
+
+  .persona-strip--open {
+    background: #EDE5D8;
+    box-shadow: inset 0 -2px 0 #C4956A;
   }
 
-  .strip-name-block {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    flex-shrink: 0;
+  .strip-photo-ring {
+    width: 32px; height: 32px; border-radius: 50%; overflow: hidden;
+    border: 2px solid #DFC3A8; flex-shrink: 0; background: #EDE5D8;
   }
+
+  .strip-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  .strip-initials {
+    width: 100%; height: 100%; background: #C4956A; color: #F4EFE5;
+    font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .strip-name-block { display: flex; flex-direction: column; gap: 1px; flex-shrink: 0; }
 
   .strip-name {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; font-weight: 700; color: #5A3E28;
-    letter-spacing: 0.02em;
+    font-family: 'Space Mono', monospace; font-size: 10px; font-weight: 700;
+    color: #5A3E28; letter-spacing: 0.02em;
   }
 
   .strip-role {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 8px; text-transform: uppercase;
-    letter-spacing: 0.08em; color: #A08060;
+    font-family: 'DM Sans', sans-serif; font-size: 8px;
+    text-transform: uppercase; letter-spacing: 0.08em; color: #A08060;
   }
 
-  .strip-divider {
-    width: 1px; height: 24px;
-    background: #DFC3A8; flex-shrink: 0;
-  }
+  .strip-divider { width: 1px; height: 24px; background: #DFC3A8; flex-shrink: 0; }
 
-  .strip-field {
-    display: flex;
-    flex-direction: column;
-    gap: 1px;
-    flex-shrink: 0;
-  }
+  .strip-field { display: flex; flex-direction: column; gap: 1px; flex-shrink: 0; }
 
   .strip-key {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 8px; font-weight: 500;
-    text-transform: uppercase; letter-spacing: 0.08em;
-    color: #BFA080;
+    font-family: 'DM Sans', sans-serif; font-size: 8px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.08em; color: #BFA080;
   }
 
-  .strip-val {
-    font-family: 'Space Mono', monospace;
-    font-size: 9px; color: #5A3E28;
+  .strip-val { font-family: 'Space Mono', monospace; font-size: 9px; color: #5A3E28; }
+
+  .strip-cue {
+    margin-left: auto; display: flex; align-items: center; gap: 5px; flex-shrink: 0;
+    font-family: 'Space Mono', monospace; font-size: 8px;
+    letter-spacing: 0.06em; text-transform: uppercase; color: #BFA080;
+    transition: color 0.14s;
   }
 
-  /* ── Chart area ─────────────────────────────────────────────── */
+  .persona-strip:hover .strip-cue,
+  .persona-strip--open .strip-cue { color: #C4956A; }
+
+  /* ── Chart ────────────────────────────────────────────────────────────── */
   .journey-index { display: flex; flex-direction: column; }
 
   .shared-scroll { overflow-x: auto; overflow-y: visible; background: #F4EFE5; position: relative; }
 
-  /* ── Drawer footer: step nav ────────────────────────────────── */
+  /* ── Drawer footer ────────────────────────────────────────────────────── */
   .nav-btn {
     display: flex; align-items: center; gap: 6px;
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; letter-spacing: 0.05em;
-    color: #8A6A4A; background: none;
-    border: 1px solid #DFC3A8; border-radius: 2px;
+    font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.05em;
+    color: #8A6A4A; background: none; border: 1px solid #DFC3A8; border-radius: 2px;
     padding: 5px 10px; cursor: pointer;
     transition: background 0.15s, color 0.15s;
   }
@@ -517,22 +479,24 @@
   .step-dot.active { background: #A08060; transform: scale(1.4); }
   .step-dot:hover:not(.active) { background: #BFA080; }
 
-  /* ── Drawer footer: Plutchik citation ──────────────────────── */
   .cite {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 9px; color: #BFA080; font-style: italic; line-height: 1.5; flex: 1;
+    font-family: 'DM Sans', sans-serif; font-size: 9px;
+    color: #BFA080; font-style: italic; line-height: 1.5; flex: 1;
   }
 
   .cite em { font-style: normal; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 2px; }
 
-  .cite-close-btn {
-    font-family: 'Space Mono', monospace;
-    font-size: 9px; letter-spacing: 0.05em;
-    color: #8A6A4A; background: none;
-    border: 1px solid #DFC3A8; border-radius: 2px;
-    padding: 5px 10px; cursor: pointer; white-space: nowrap;
-    transition: background 0.15s, color 0.15s; flex-shrink: 0;
+  .close-btn {
+    font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.05em;
+    color: #8A6A4A; background: none; border: 1px solid #DFC3A8; border-radius: 2px;
+    padding: 5px 10px; cursor: pointer; flex-shrink: 0;
+    transition: background 0.15s, color 0.15s;
   }
 
-  .cite-close-btn:hover { background: #F4EFE5; color: #5A3E28; }
+  .close-btn:hover { background: #F4EFE5; color: #5A3E28; }
+
+  .persona-footer-note {
+    font-family: 'DM Sans', sans-serif; font-size: 9px; color: #BFA080;
+    font-style: italic; flex: 1;
+  }
 </style>

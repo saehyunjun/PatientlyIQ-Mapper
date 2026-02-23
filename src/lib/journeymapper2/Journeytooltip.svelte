@@ -73,34 +73,38 @@
   >
 
     <!-- Sentiment + Plutchik row -->
-    <div class="tip-summary">
-
+  <div class="tip-summary">
       <div class="tip-summary-item">
-        <span class="tip-summary-label">Overall Sentiment</span>
-        <div class="tip-sentiment-bar-track">
+        <span class="text-2xs text-slate-500 font-semibold uppercase">Overall Sentiment</span>
+        <div class = "flex flex-row gap-2 align-middle items-baseline">
           <div
-            class="tip-sentiment-bar-fill"
-            style="width: {((sentimentVal + 5) / 10) * 100}%; background: {sentimentColor};"
+            class="w-2 h-2 ring-1 ring-slate-900"
+            style="background: {sentimentColor};"
           />
-        </div>
-        <span class="tip-summary-value" style="color: {sentimentColor};">
-          {sentimentVal > 0 ? '+' : ''}{sentimentVal} · {sentimentLabel}
+        <span class="text-xs text-slate-600">
+           {sentimentLabel}
         </span>
       </div>
+    </div>
 
-      <div class="tip-summary-divider" />
+      <div class="" />
 
       <div class="tip-summary-item tip-summary-item--plutchik">
-        <span class="tip-summary-label">Emotion</span>
-        <span
-          class="tip-plutchik-tag"
-          style="background: {plutchikBg}; color: {plutchikTextCol};"
-        >
-          {step.plutchik_score}
+        <span class="text-2xs text-slate-500 font-semibold uppercase">
+          Emotion
         </span>
-      </div>
-
+        <div class = "flex flex-row gap-2 align-middle items-baseline">
+          <div
+          class="w-2 h-2 rounded-full ring-1 ring-slate-900"
+          style="background: {plutchikBg};"
+        />
+      <span class="text-xs text-slate-800 capitalize">
+        {step.plutchik_score}
+      </span>
     </div>
+          
+    </div>
+  </div>
 
     <!-- Header: stage + step name -->
     <div class="tip-header flex flex-col w-full align-center justify-center py-2 gap-1">
@@ -160,58 +164,13 @@
     flex: 1;
   }
 
-  .tip-summary-item--plutchik {
-    align-items: flex-start;
-    flex: 0 0 auto;
-  }
-
-  .tip-summary-label {
-    font-size: 10px;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.09em;
-    color: #2a2a2a;
-  }
-
-  .tip-summary-value {
-    font-family: 'Space Mono', monospace;
-    font-size: 9px;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  .tip-sentiment-bar-track {
-    height: 4px;
-    background: #EDE5D8;
-    border-radius: 2px;
-    overflow: hidden;
-    width: 100%;
-  }
-
-  .tip-sentiment-bar-fill {
-    height: 100%;
-    border-radius: 2px;
-    transition: width 0.2s ease;
-  }
-
   .tip-summary-divider {
     width: 1px;
     height: 36px;
     background: #DFC3A8;
     flex-shrink: 0;
   }
-
-  .tip-plutchik-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: capitalize;
-    padding: 3px 8px;
-    border-radius: 2px;
-    white-space: nowrap;
-  }
-
+  
   /* ── Metric rows ─────────────────────────────────────────────── */
   .tip-metrics {
     display: flex;
