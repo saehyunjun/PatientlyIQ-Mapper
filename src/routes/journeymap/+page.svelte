@@ -89,7 +89,6 @@
     <div class="nav-left">
       <span class="nav-title">Journey Index</span>
       <span class="nav-divider" aria-hidden="true" />
-      <JourneyLegend items={metrics} />
     </div>
 
     <!-- Centre: persona tabs -->
@@ -157,6 +156,7 @@
       </div>
     {/each}
   </div>
+  <JourneyLegend items={metrics} />
 
   <!-- ── Chart area ────────────────────────────────────────────────────────── -->
   <div class="journey-index">
