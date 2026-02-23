@@ -186,7 +186,7 @@
       bottom: 0;
       z-index: 201;
       display: flex;
-      width: 420px;
+      width: 30vw;
       flex-direction: column;
       background: #F4EFE5;
       border-left: 1px solid #;

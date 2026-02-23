@@ -9,7 +9,10 @@
   import JourneyDrawer    from '$lib/journeymapper2/JourneyDrawer.svelte';
   import JourneySidebar        from '$lib/journeymapper2/Journeysidebar.svelte';
   import JourneySidebarContent from '$lib/journeymapper2/JourneySidebarContent.svelte';
-  import PlutchikWheel from '$lib/journeymapper2/Plutchikwheel.svelte';
+
+  import PlutchikWheel from '$lib/journeymapper2/PlutchikWheel.svelte';
+  import PlutchikCombinations from '$lib/journeymapper2/PlutchikCombinations.svelte';
+
 
   import { STEP_WIDTH, LEFT_AXIS_WIDTH, buildStageColorMap, valueToY } from '$lib/journeymapper2/journeyConfig.js';
 
@@ -155,6 +158,7 @@
 
   <div class="journey-index">
     <PlutchikWheel  />
+    <PlutchikCombinations />
 
     <div class="index-header">
       <span class="index-title">Journey Index</span>
