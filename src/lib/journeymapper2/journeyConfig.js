@@ -5,7 +5,7 @@ export const GRID_HEIGHT = 340;
 export const STEP_WIDTH  = 175;
 export const LEFT_AXIS_WIDTH = 36;
 export const TOP_PADDING = 16;
-export const SVG_HEIGHT  = GRID_HEIGHT + TOP_PADDING * 2 + 40;
+export const SVG_HEIGHT  = GRID_HEIGHT + TOP_PADDING * 1.25;
 
 export function valueToY(val) {
   const n = parseFloat(val);

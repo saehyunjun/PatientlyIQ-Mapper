@@ -36,10 +36,9 @@
   function stageWidth(group) {
     return (group.endIndex - group.startIndex + 1) * STEP_WIDTH;
   }
-
-  const STEP_LABEL_HEIGHT = 220;
-  const STAGE_BAND_HEIGHT = 28;
-  const SVG_HEIGHT = STEP_LABEL_HEIGHT + STAGE_BAND_HEIGHT;
+const STEP_LABEL_HEIGHT = 220;
+const STAGE_BAND_HEIGHT = 32;
+const SVG_HEIGHT = STEP_LABEL_HEIGHT + STAGE_BAND_HEIGHT * 1.5;
 </script>
 
 <svg width={width} height={SVG_HEIGHT} class="stages-svg">
@@ -67,14 +66,14 @@
     {#if $selectedIndex === i}
       <rect
         x={LEFT_AXIS_WIDTH + i * STEP_WIDTH} y="22"
-        width={STEP_WIDTH} height={SVG_HEIGHT - 22}
+        width={STEP_WIDTH} height={SVG_HEIGHT}
         fill="#C4956A" opacity="0.15"
       />
     {/if}
     {#if $hoveredIndex === i}
       <rect
         x={LEFT_AXIS_WIDTH + i * STEP_WIDTH} y="22"
-        width={STEP_WIDTH} height={SVG_HEIGHT - 22}
+        width={STEP_WIDTH} height={SVG_HEIGHT}
         fill="#F9564E" opacity="0.08"
       />
     {/if}
@@ -96,7 +95,7 @@
   <!-- ── Step names — rotated 90° ─────────────────────────────────────── -->
   {#each data as d, i}
     {@const cx      = LEFT_AXIS_WIDTH + i * STEP_WIDTH + STEP_WIDTH / 2}
-    {@const anchorY = 22 + STEP_LABEL_HEIGHT - 6}
+    {@const anchorY = 9 + STEP_LABEL_HEIGHT}
     {@const isActive = $hoveredIndex === i || $selectedIndex === i}
     <text
       x={cx} y={anchorY}
