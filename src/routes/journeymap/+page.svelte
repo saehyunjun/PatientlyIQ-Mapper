@@ -87,7 +87,7 @@
 
     <!-- Left: page identity -->
     <div class="nav-left">
-      <span class="nav-title">Journey Index</span>
+      <span class="nav-title">JourneyMapper</span>
       <span class="nav-divider" aria-hidden="true" />
     </div>
 
@@ -276,12 +276,11 @@
   }
 
   .nav-title {
-    font-family: 'Space Mono', monospace;
+    font-family: 'IBM Plex Mono';
     font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #7A5A3A;
+    font-weight: 500;
+    font-style: italic;
+    color: #2a2a2a;
     white-space: nowrap;
   }
 
