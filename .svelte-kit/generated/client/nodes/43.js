@@ -1,3 +1,1 @@
-import * as universal from "../../../../src/routes/prvconstellation/+page.ts";
-export { universal };
-export { default as component } from "../../../../src/routes/prvconstellation/+page.svelte";
+export { default as component } from "../../../../src/routes/rpdd-table/+page.svelte";

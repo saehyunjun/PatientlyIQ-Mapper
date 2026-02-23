@@ -13,15 +13,37 @@
   import { hoveredIndex, selectedIndex } from './journeyStore.js';
 
   export let data = [];
-
-  /**
-   * Map of stage_id → hex color string, produced by buildStageColorMap().
-   * Pass this from the page so all charts share one source of truth.
-   */
   export let stageColorMap = {};
 
+  /**
+   * Metric definitions — same array used by JourneyLine/JourneyNodes on the page.
+   * When provided, the grid renders the sentiment line at full opacity and dims
+   * the metric lines at rest, restoring them when any column is hovered/selected.
+   */
+  export let metrics = [];
+
   $: width = totalWidth(data.length);
+
+  // ── Sentiment line points ────────────────────────────────────────────────
+  $: sentimentPoints = data
+    .map((d, i) => `${stepToX(i)},${valueToY(d.sentiment)}`)
+    .join(' ');
+
+  // ── Per-metric polyline points ───────────────────────────────────────────
+  $: metricPolylines = metrics.map(m => ({
+    ...m,
+    points: data.map((d, i) => `${stepToX(i)},${valueToY(d[m.key])}`).join(' '),
+  }));
+
+  // Dim metrics at rest; restore on any column interaction
+  $: anyActive = $hoveredIndex >= 0 || $selectedIndex >= 0;
+  $: metricGlowOpacity = anyActive ? 0.06 : 0.015;
+  $: metricLineOpacity  = anyActive ? 0.88 : 0.22;
 </script>
+
+<div class="header py-2 px-2 bg-[#F9564E]">
+<h2 class="text-yellow-50">Journey Index</h2>
+</div>
 
 <svg
   width={width}

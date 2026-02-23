@@ -8,6 +8,8 @@
   export let radius    = 4;
   /** Optional per-step Y offsets (pixels) to separate coincident nodes */
   export let offsets   = [];
+  /** Resting opacity for non-active nodes */
+  export let opacity   = 0.725;
 </script>
 
 <g class="journey-nodes" pointer-events="none">
@@ -18,13 +20,14 @@
     {@const isHovered  = $hoveredIndex  === i}
     {@const isSelected = $selectedIndex === i}
     {@const active     = isHovered || isSelected}
+    {@const anyActive  = $hoveredIndex >= 0 || $selectedIndex >= 0}
 
     <!-- Inner filled dot -->
     <circle
       {cx} {cy}
-      r={active ? radius * 2.5 : radius * 1.725}
+      r={active ? radius * 1.75 : radius * 1}
       fill={color}
-      opacity={active ? 0.95 : .725}
+      opacity={active ? 0.95 : anyActive ? 0.18 : opacity}
     />
     <!-- Selected dotted outer ring -->
     {#if isSelected}

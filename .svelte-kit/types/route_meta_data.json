@@ -42,14 +42,9 @@
 		"src/routes/journeymapper/+page.ts"
 	],
 	"/journeymap": [],
-	"/kyborajp": [
-		"src/routes/kyborajp/+page.js"
-	],
 	"/luxe": [],
 	"/luxe/usage": [],
 	"/luxe/[componentID]": [],
-	"/magic": [],
-	"/magic/[compID]": [],
 	"/mint": [],
 	"/oval-demo": [],
 	"/oval-test": [],

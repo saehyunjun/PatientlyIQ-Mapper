@@ -11,7 +11,7 @@
   import PlutchikContent   from '$lib/journeymapper2/PlutchikContent.svelte';
 
   import { STEP_WIDTH, LEFT_AXIS_WIDTH, valueToY } from '$lib/journeymapper2/journeyConfig.js';
-  import { selectedIndex } from '$lib/journeymapper2/journeyStore.js';
+  import { hoveredIndex, selectedIndex } from '$lib/journeymapper2/journeyStore.js';
 
   import personaFile from '$lib/journeymapper2/journeyPersonas.json';
 
@@ -23,6 +23,9 @@
   $: activePersona  = personas.find(p => p.id === activePersonaId);
   $: journeyData    = activePersona.journey;
   $: personaProfile = activePersona.profile;
+
+  // ── Line opacity — dim metrics at rest, restore on any column interaction ───
+  $: lineOpacity = $hoveredIndex >= 0 || $selectedIndex >= 0 ? 0.9 : 0.22;
 
   // ── Collision offsets — nudge coincident nodes apart vertically ─────────────
   const JITTER = 7;
@@ -87,8 +90,9 @@
 
     <!-- Left: page identity -->
     <div class="nav-left">
-      <span class="nav-title">JourneyMapper</span>
+      <span class="nav-title">Journey Index</span>
       <span class="nav-divider" aria-hidden="true" />
+      <JourneyLegend items={metrics} />
     </div>
 
     <!-- Centre: persona tabs -->
@@ -156,18 +160,43 @@
       </div>
     {/each}
   </div>
-  <JourneyLegend items={metrics} />
 
   <!-- ── Chart area ────────────────────────────────────────────────────────── -->
   <div class="journey-index">
     <div class="shared-scroll" bind:this={scrollEl}>
       <JourneyGrid data={journeyData}>
+
+        <!-- Sentiment line — always full opacity, renders below metric lines -->
+        <JourneyLine
+        data={journeyData}
+        metricKey="sentiment"
+        label="Overall Sentiment"
+        opacity={1}
+        useGradient={true}
+      />
+
+        <!-- Metric lines — dim at rest, brighten on column hover/select -->
         {#each metrics as m}
-          <JourneyLine  data={journeyData} metricKey={m.key} color={m.color} label={m.label} />
+          <JourneyLine
+            data={journeyData}
+            metricKey={m.key}
+            color={m.color}
+            label={m.label}
+            opacity={lineOpacity}
+          />
         {/each}
+
+        <!-- Nodes always render at full interactive opacity -->
         {#each metrics as m, mi}
-          <JourneyNodes data={journeyData} metricKey={m.key} color={m.color} offsets={nodeOffsets[mi]} />
-        {/each}
+        <JourneyNodes
+          data={journeyData}
+          metricKey={m.key}
+          color={m.color}
+          offsets={nodeOffsets[mi]}
+          opacity={lineOpacity}
+        />
+      {/each}
+
       </JourneyGrid>
       <JourneyStages data={journeyData} />
       <JourneySentiment data={journeyData} />
@@ -276,11 +305,12 @@
   }
 
   .nav-title {
-    font-family: 'IBM Plex Mono';
+    font-family: 'Space Mono', monospace;
     font-size: 10px;
-    font-weight: 500;
-    font-style: italic;
-    color: #2a2a2a;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7A5A3A;
     white-space: nowrap;
   }
 

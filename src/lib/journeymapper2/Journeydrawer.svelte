@@ -14,9 +14,6 @@
   /** Main title shown in the header */
   export let title = '';
 
-  /** Optional drawer width in px */
-  export let width = 420;
-
   export function close() {
     open = false;
     dispatch('close');
@@ -40,9 +37,8 @@
 
   <!-- Drawer shell -->
   <aside
-    class="drawer"
-    style="width: {width}px;"
-    transition:fly={{ x: width + 40, duration: 320, easing: cubicOut }}
+    class="drawer w-5/12"
+    transition:fly={{ x: 120, duration: 320, easing: cubicOut }}
     role="complementary"
     aria-label={title || 'Detail panel'}
   >
@@ -90,7 +86,7 @@
   .backdrop {
     position: fixed;
     inset: 0;
-    background: rgba(90, 62, 40, 0.15);
+    background: rgba(56, 56, 56, 0.725);
     backdrop-filter: blur(1px);
     z-index: 200;
     cursor: pointer;
@@ -106,7 +102,7 @@
     display: flex;
     flex-direction: column;
     background: #F4EFE5;
-    border-left: 1px solid #DFC3A8;
+    border-left: 5px solid #23ABAB;
     overflow: hidden;
   }
 
@@ -131,7 +127,6 @@
   }
 
   .header-eyebrow {
-    font-family: 'DM Sans', sans-serif;
     font-size: 9px;
     font-weight: 500;
     text-transform: uppercase;

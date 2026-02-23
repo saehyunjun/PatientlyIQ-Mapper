@@ -53,7 +53,7 @@ export function buildStageColorMap(data) {
     if (!seen.has(d.stage_id)) {
       seen.set(d.stage_id, STAGE_COLORS[gi % STAGE_COLORS.length]);
       gi++;
-    }
+    } 
   }
   return Object.fromEntries(seen);
 }
