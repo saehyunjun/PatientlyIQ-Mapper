@@ -1,0 +1,21 @@
+// src/lib/journeymapper2/personas.json
+[
+    {
+      "id": "p1",
+      "name": "Julie (Caregiver Advocate)",
+      "summary": "Proactive caregiver who researches aggressively, pushes for referrals, and engages in online communities. Trust is fragile after early dismissal but rebounds with responsive specialists.",
+      "overall_sentiment": 1,
+      "emotional_valence": 2,
+      "provider_trust": 1,
+      "medical_self_efficacy": 3
+    },
+    {
+      "id": "p2",
+      "name": "Mark (Overwhelmed Patient)",
+      "summary": "Avoidant, easily discouraged by uncertainty and system friction. Low confidence in understanding next steps; distrust rises after misdiagnosis and poor follow-up.",
+      "overall_sentiment": -1,
+      "emotional_valence": -2,
+      "provider_trust": -1,
+      "medical_self_efficacy": -2
+    }
+  ]

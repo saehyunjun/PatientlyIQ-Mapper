@@ -91,7 +91,7 @@
       x2={LEFT_AXIS_WIDTH + i * STEP_WIDTH} y2={TOP_PADDING + GRID_HEIGHT}
       stroke={isActive ? "#F9564E" : "#DFC3A8"}
       stroke-width={isActive ? 3 : 0.75}
-      opacity={isActive ? 0.6 : 1}
+      opacity={isActive ? 0.85 : 1}
       pointer-events="none"
     />
   {/each}
