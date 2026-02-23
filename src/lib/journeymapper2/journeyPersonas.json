@@ -167,7 +167,39 @@
             "logistical_capacity": -2,
             "step_quote": "I want to do something proactive. If a trial might help, I need to at least consider it."
           }
-        ]
+        ],
+        "current_state": {
+          "motivation": 8,
+          "care_coordination_level": 6,
+          "willingness_to_accept_help": 8
+        },
+        "discussion_themes": {
+          "Diagnosis": {
+            "negative": 6,
+            "neutral": 3,
+            "positive": 1
+          },
+          "Treatment": {
+            "negative": 5,
+            "neutral": 3,
+            "positive": 2
+          },
+          "Day-to-day adaptations": {
+            "negative": 3,
+            "neutral": 3,
+            "positive": 4
+          },
+          "Clinical trials": {
+            "negative": 4,
+            "neutral": 2,
+            "positive": 4
+          },
+          "Speech/Physical therapy": {
+            "negative": 2,
+            "neutral": 4,
+            "positive": 4
+          }
+        }
       },
       {
         "id": "persona_2",
@@ -314,7 +346,39 @@
             "logistical_capacity": -3,
             "step_quote": "Trials sound promising, but I need to know if we can realistically manage the logistics."
           }
-        ]
+        ],
+        "current_state": {
+          "motivation": 9,
+          "care_coordination_level": 5,
+          "willingness_to_accept_help": 7
+        },
+        "discussion_themes": {
+          "Diagnosis": {
+            "negative": 7,
+            "neutral": 2,
+            "positive": 1
+          },
+          "Treatment": {
+            "negative": 6,
+            "neutral": 2,
+            "positive": 2
+          },
+          "Day-to-day adaptations": {
+            "negative": 4,
+            "neutral": 2,
+            "positive": 4
+          },
+          "Clinical trials": {
+            "negative": 5,
+            "neutral": 2,
+            "positive": 3
+          },
+          "Speech/Physical therapy": {
+            "negative": 3,
+            "neutral": 3,
+            "positive": 4
+          }
+        }
       }
     ]
   }

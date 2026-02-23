@@ -72,20 +72,6 @@
     aria-live="polite"
   >
 
-<!--Quote-->
-
-    <div class="tip-header flex flex-col w-full align-center justify-center py-2 gap-1">
-      <p class="tip-stage flex text-2xs uppercase justify-center">{step.stage}</p>
-      <p class="tip-step flex justify-center w-full text-lg font-medium leading-none">{step.step}</p>
-    </div>
-
-
-    <!-- Header: stage + step name -->
-    <div class="tip-header flex flex-col w-full align-center justify-center py-2 gap-1">
-      <p class="tip-stage flex text-2xs uppercase justify-center">{step.stage}</p>
-      <p class="tip-step flex justify-center w-full text-lg font-medium leading-none">{step.step}</p>
-    </div>
-
     <!-- Sentiment + Plutchik row -->
     <div class="tip-summary">
 
@@ -115,6 +101,14 @@
       </div>
 
     </div>
+
+    <!-- Header: stage + step name -->
+    <div class="tip-header flex flex-col w-full align-center justify-center py-2 gap-1">
+      <p class="tip-stage flex text-2xs uppercase justify-center">{step.stage}</p>
+      <p class="tip-step flex justify-center w-full text-lg font-medium leading-none">{step.step}</p>
+    </div>
+
+
 
     <!-- Metric rows -->
     <div class="tip-metrics">
