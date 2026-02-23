@@ -3,7 +3,7 @@
   import JourneyLine          from '$lib/journeymapper2/JourneyLine.svelte';
   import JourneyNodes         from '$lib/journeymapper2/JourneyNodes.svelte';
   import JourneyLegend        from '$lib/journeymapper2/JourneyLegend.svelte';
-  import JourneySteps         from '$lib/journeymapper2/JourneySteps.svelte';
+  import JourneySteps        from '$lib/journeymapper2/JourneySteps.svelte';
   import JourneyStages        from '$lib/journeymapper2/JourneyStages.svelte';
   import JourneySentiment     from '$lib/journeymapper2/JourneySentiment.svelte';
   import JourneyTooltip       from '$lib/journeymapper2/JourneyTooltip.svelte';
@@ -11,18 +11,25 @@
   import StepDetailContent    from '$lib/journeymapper2/StepDetailContent.svelte';
   import PlutchikContent      from '$lib/journeymapper2/PlutchikContent.svelte';
   import PersonaDetailContent from '$lib/journeymapper2/PersonaDetailContent.svelte';
+  import ExperienceWheel   from '$lib/journeymapper2/ExperienceWheel.svelte';
 
   import { STEP_WIDTH, LEFT_AXIS_WIDTH, valueToY } from '$lib/journeymapper2/journeyConfig.js';
   import { selectedIndex } from '$lib/journeymapper2/journeyStore.js';
   import personaFile from '$lib/journeymapper2/journeyPersonas.json';
 
   const { metrics, personas } = personaFile;
+  /** @type {Record<string, any>} */
+  const experienceWheels = /** @type {any} */ (personaFile).experienceWheels ?? {};
 
   // ── Active persona ────────────────────────────────────────────────────
   let activePersonaId = personas[0].id;
   $: activePersona  = personas.find(p => p.id === activePersonaId);
   $: journeyData    = activePersona.journey;
   $: personaProfile = activePersona.profile;
+
+  // Wheel data for the currently selected step
+  $: selectedStep      = $selectedIndex >= 0 ? journeyData[$selectedIndex] : null;
+  $: selectedWheelData = selectedStep?.step_id ? (experienceWheels[selectedStep.step_id] ?? null) : null;
 
   // ── Jitter offsets for coincident nodes ──────────────────────────────
   const JITTER = 7;
@@ -49,6 +56,7 @@
   $: nodeOffsets = computeOffsets(journeyData, metrics);
 
   // ── Drawer state: 'step' | 'plutchik' | 'persona' | null ─────────────
+  /** @type {'step' | 'plutchik' | 'persona' | null} */
   let drawerMode = null;
   $: drawerOpen = drawerMode !== null;
 
@@ -83,7 +91,7 @@
     drawerMode === 'step' && journeyData[$selectedIndex]
       ? `${$selectedIndex + 1} / ${journeyData.length}` : '';
 
-  $: drawerWidth = drawerMode === 'persona' ? 460 : 420;
+  $: drawerWidth = drawerMode === 'persona' ? 460 : (drawerMode === 'step' && selectedWheelData) ? 560 : 420;
 
   // ── Tab photo error tracking ──────────────────────────────────────────
   let tabImgError = {};
@@ -209,8 +217,7 @@
   <!-- ── Chart area ────────────────────────────────────────────────────── -->
   <div class="journey-index">
     <div class="shared-scroll" bind:this={scrollEl}>
-      <JourneyStages data={journeyData} />
-
+      <JourneyStages data ={journeyData} />
       <JourneySentiment data={journeyData} />
 
       <JourneyGrid data={journeyData}>
@@ -243,7 +250,7 @@
   on:close={handleDrawerClose}
 >
   {#if drawerMode === 'step'}
-    <StepDetailContent data={journeyData} metrics={metrics} />
+    <StepDetailContent data={journeyData} metrics={metrics} wheelData={selectedWheelData} />
   {:else if drawerMode === 'plutchik'}
     <PlutchikContent />
   {:else if drawerMode === 'persona'}

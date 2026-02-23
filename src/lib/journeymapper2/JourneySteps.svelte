@@ -99,6 +99,29 @@ const SVG_HEIGHT = STEP_LABEL_HEIGHT;
       fill={isActive ? "#5A3E28" : "#8A6A4A"}
       transform={`rotate(-90, ${cx}, ${anchorY})`}
     >{d.step}</text>
+
+    <!-- ── Experience Wheel indicator dot ──────────────────────── -->
+    {#if d.has_experience_wheel}
+      <!-- Sits at the "start" (bottom) of the rotated label — top of the column -->
+      {@const dotCx = cx}
+      {@const dotCy = 32}
+      <circle
+        cx={dotCx} cy={dotCy} r="5"
+        fill="#C4956A" opacity="0.15"
+        pointer-events="none"
+      />
+      <circle
+        cx={dotCx} cy={dotCy} r="3.5"
+        fill="#C4956A" opacity="0.9"
+        pointer-events="none"
+      />
+      <text
+        x={dotCx} y={dotCy + 0.5}
+        text-anchor="middle" dominant-baseline="middle"
+        class="wheel-dot-label"
+        pointer-events="none"
+      >W</text>
+    {/if}
   {/each}
   <!-- ── Full-column hit areas ─────────────────────────────────────────── -->
   {#each data as _d, i}
@@ -125,6 +148,13 @@ const SVG_HEIGHT = STEP_LABEL_HEIGHT;
     font-size: .825em;
     letter-spacing: 0.04em;
     transition: fill 0.15s ease;
+  }
+
+  .wheel-dot-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 5px;
+    font-weight: 700;
+    fill: #F4EFE5;
   }
 
 </style>

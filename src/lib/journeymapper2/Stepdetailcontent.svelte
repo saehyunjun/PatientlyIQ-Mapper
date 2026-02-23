@@ -1,8 +1,11 @@
 <script>
     import { selectedIndex } from './journeyStore.js';
+    import ExperienceWheel from './ExperienceWheel.svelte';
   
     export let data    = [];
     export let metrics = [];
+    /** Optional experience wheel data — renders below metrics when present */
+    export let wheelData = /** @type {any} */ (null);
   
     $: step = $selectedIndex >= 0 ? data[$selectedIndex] : null;
   
@@ -89,6 +92,21 @@
       </div>
   
     </div>
+  
+    <!-- ── Experience Wheel — renders flush below when data is available ── -->
+    {#if wheelData}
+      <div class="wheel-section">
+        <div class="wheel-section-label">
+          <span class="wheel-icon" aria-hidden="true">◎</span>
+          Experience Wheel
+        </div>
+        <ExperienceWheel
+          data={wheelData}
+          stepName={step.step}
+          stageName={step.stage}
+        />
+      </div>
+    {/if}
   {/if}
   
   
@@ -218,6 +236,29 @@
       padding: 5px 10px;
       align-self: flex-start;
     }
-  
-  
+
+    /* ── Experience Wheel section ───────────────────────────────── */
+    .wheel-section {
+      border-top: 1px solid #DFC3A8;
+    }
+
+    .wheel-section-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #A08060;
+      background: #EDE5D8;
+      border-bottom: 1px solid #DFC3A8;
+    }
+
+    .wheel-icon {
+      font-size: 11px;
+      color: #C4956A;
+    }
   </style>
