@@ -65,7 +65,7 @@
   const RADIUS = 4;
 </script>
 
-<div class="section-label">Overall Sentiment</div>
+<div class="section-label">Current Experience</div>
 
 <svg width={width} height={S_SVG_HEIGHT} class="sentiment-svg">
 
