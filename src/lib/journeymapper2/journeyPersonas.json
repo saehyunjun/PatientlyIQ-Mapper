@@ -23,7 +23,7 @@
           "imageFile":  "MargaretW.jpeg"
         },
         "currentState": [
-          { "label": "Motivation",                "value": 0.92, "minLabel": "Avoid changes",  "maxLabel": "Seek improvement" },
+          { "label": "Motivation Level",                "value": 0.92, "minLabel": "Avoid changes",  "maxLabel": "Seek improvement" },
           { "label": "Care coordination level",   "value": 0.65, "minLabel": "Disjointed",     "maxLabel": "Cohesive"         },
           { "label": "Willingness to accept help","value": 0.83, "minLabel": "Resistant",      "maxLabel": "Willing"          }
         ],

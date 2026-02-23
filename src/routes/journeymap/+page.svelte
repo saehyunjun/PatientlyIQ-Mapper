@@ -298,7 +298,6 @@
 </JourneyDrawer>
 
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap');
 
   :global(body) { background: #F4EFE5; margin: 0; padding: 0; }
 
