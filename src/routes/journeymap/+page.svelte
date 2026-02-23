@@ -3,6 +3,7 @@
   import JourneyLine          from '$lib/journeymapper2/JourneyLine.svelte';
   import JourneyNodes         from '$lib/journeymapper2/JourneyNodes.svelte';
   import JourneyLegend        from '$lib/journeymapper2/JourneyLegend.svelte';
+  import JourneySteps         from '$lib/journeymapper2/JourneySteps.svelte';
   import JourneyStages        from '$lib/journeymapper2/JourneyStages.svelte';
   import JourneySentiment     from '$lib/journeymapper2/JourneySentiment.svelte';
   import JourneyTooltip       from '$lib/journeymapper2/JourneyTooltip.svelte';
@@ -208,6 +209,10 @@
   <!-- ── Chart area ────────────────────────────────────────────────────── -->
   <div class="journey-index">
     <div class="shared-scroll" bind:this={scrollEl}>
+      <JourneyStages data={journeyData} />
+
+      <JourneySentiment data={journeyData} />
+
       <JourneyGrid data={journeyData}>
         {#each metrics as m}
           <JourneyLine  data={journeyData} metricKey={m.key} color={m.color} label={m.label} />
@@ -216,8 +221,7 @@
           <JourneyNodes data={journeyData} metricKey={m.key} color={m.color} offsets={nodeOffsets[mi]} />
         {/each}
       </JourneyGrid>
-      <JourneyStages data={journeyData} />
-      <JourneySentiment data={journeyData} />
+      <JourneySteps data={journeyData} />
       <JourneyTooltip
         data={journeyData}
         metrics={metrics}
