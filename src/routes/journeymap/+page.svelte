@@ -7,11 +7,10 @@
   import JourneySentiment  from '$lib/journeymapper2/JourneySentiment.svelte';
   import JourneyTooltip    from '$lib/journeymapper2/JourneyTooltip.svelte';
   import JourneyDrawer     from '$lib/journeymapper2/JourneyDrawer.svelte';
-  import JourneySidebar    from '$lib/journeymapper2/JourneySidebar.svelte';
   import StepDetailContent from '$lib/journeymapper2/StepDetailContent.svelte';
   import PlutchikContent   from '$lib/journeymapper2/PlutchikContent.svelte';
 
-  import { STEP_WIDTH, LEFT_AXIS_WIDTH } from '$lib/journeymapper2/journeyConfig.js';
+  import { STEP_WIDTH, LEFT_AXIS_WIDTH, valueToY } from '$lib/journeymapper2/journeyConfig.js';
   import { selectedIndex } from '$lib/journeymapper2/journeyStore.js';
 
   import personaFile from '$lib/journeymapper2/journeyPersonas.json';
@@ -24,6 +23,32 @@
   $: activePersona  = personas.find(p => p.id === activePersonaId);
   $: journeyData    = activePersona.journey;
   $: personaProfile = activePersona.profile;
+
+  // ── Collision offsets — nudge coincident nodes apart vertically ─────────────
+  const JITTER = 7;
+
+  function computeOffsets(data, metrics) {
+    const numSteps   = data.length;
+    const numMetrics = metrics.length;
+    const offsets    = metrics.map(() => new Array(numSteps).fill(0));
+
+    for (let si = 0; si < numSteps; si++) {
+      const yGroups = new Map();
+      for (let mi = 0; mi < numMetrics; mi++) {
+        const key = Math.round(valueToY(data[si][metrics[mi].key]));
+        if (!yGroups.has(key)) yGroups.set(key, []);
+        yGroups.get(key).push(mi);
+      }
+      for (const group of yGroups.values()) {
+        if (group.length < 2) continue;
+        const half = (group.length - 1) / 2;
+        group.forEach((mi, slot) => { offsets[mi][si] = (slot - half) * JITTER; });
+      }
+    }
+    return offsets;
+  }
+
+  $: nodeOffsets = computeOffsets(journeyData, metrics);
 
   function switchPersona(id) {
     activePersonaId = id;
@@ -55,65 +80,38 @@
   let scrollEl;
 </script>
 
-<div class="journey-wrapper flex flex-col md:flex-row pt-2">
+<div class="journey-wrapper">
 
-  <!-- ── Sidebar ──────────────────────────────────────────────────────────── -->
-  <div class="journey-sidebar flex flex-col mt-16 md:w-1/5">
-    <JourneySidebar>
-      <svelte:fragment slot="top">
+  <!-- ── Top navigation bar ───────────────────────────────────────────────── -->
+  <nav class="journey-nav">
 
-        <!-- Persona switcher tabs -->
-        <div class="persona-switcher">
-          {#each personas as p}
-            <button
-              class="persona-tab"
-              class:persona-tab--active={p.id === activePersonaId}
-              on:click={() => switchPersona(p.id)}
-            >
-              <span class="tab-initials">{p.profile.initials}</span>
-              <span class="tab-meta">
-                <span class="tab-name">{p.profile.name}</span>
-                <span class="tab-type">{p.type}</span>
-              </span>
-            </button>
-          {/each}
-        </div>
+    <!-- Left: page identity -->
+    <div class="nav-left">
+      <span class="nav-title">Journey Index</span>
+      <span class="nav-divider" aria-hidden="true" />
+      <JourneyLegend items={metrics} />
+    </div>
 
-        <!-- Active persona profile -->
-        <div class="profile-block">
-          <div class="profile-header">
-            <div class="avatar">{personaProfile.initials}</div>
-            <div class="profile-meta">
-              <span class="profile-name">{personaProfile.name}</span>
-              <span class="profile-role">{personaProfile.role}</span>
-            </div>
-          </div>
-          <div class="detail-block">
-            {#each [
-              ['Age',        personaProfile.age],
-              ['Gender',     personaProfile.gender],
-              ['Occupation', personaProfile.occupation],
-              ['Caregiver',  personaProfile.caregiver],
-              ['Diagnosed',  personaProfile.diagnosed],
-              ['Preference', personaProfile.preference],
-            ] as [key, val]}
-              <div class="detail-row">
-                <span class="detail-key">{key}</span>
-                <span class="detail-val">{val}</span>
-              </div>
-            {/each}
-          </div>
-        </div>
+    <!-- Centre: persona tabs -->
+    <div class="nav-personas">
+      {#each personas as p}
+        <button
+          class="persona-tab"
+          class:persona-tab--active={p.id === activePersonaId}
+          on:click={() => switchPersona(p.id)}
+          aria-pressed={p.id === activePersonaId}
+        >
+          <span class="tab-avatar">{p.profile.initials}</span>
+          <span class="tab-meta">
+            <span class="tab-name">{p.profile.name}</span>
+            <span class="tab-type">{p.type}</span>
+          </span>
+        </button>
+      {/each}
+    </div>
 
-      </svelte:fragment>
-    </JourneySidebar>
-  </div>
-
-  <!-- ── Journey Index ────────────────────────────────────────────────────── -->
-  <div class="journey-index flex flex-col mt-16 md:w-4/5">
-
-    <div class="index-header">
-      <div class="section-label text-lg px-8">Journey Index</div>
+    <!-- Right: actions -->
+    <div class="nav-right">
       <button
         class="plutchik-btn"
         class:plutchik-btn--active={drawerMode === 'plutchik'}
@@ -137,15 +135,38 @@
       </button>
     </div>
 
-    <JourneyLegend items={metrics} />
+  </nav>
 
+  <!-- ── Active persona info strip ────────────────────────────────────────── -->
+  <div class="persona-strip">
+    <div class="strip-avatar">{personaProfile.initials}</div>
+    <div class="strip-name-block">
+      <span class="strip-name">{personaProfile.name}</span>
+      <span class="strip-role">{personaProfile.role}</span>
+    </div>
+    <div class="strip-divider" aria-hidden="true" />
+    {#each [
+      ['Age',        personaProfile.age],
+      ['Occupation', personaProfile.occupation],
+      ['Preference', personaProfile.preference],
+      ['Diagnosed',  personaProfile.diagnosed],
+    ] as [key, val]}
+      <div class="strip-field">
+        <span class="strip-key">{key}</span>
+        <span class="strip-val">{val}</span>
+      </div>
+    {/each}
+  </div>
+
+  <!-- ── Chart area ────────────────────────────────────────────────────────── -->
+  <div class="journey-index">
     <div class="shared-scroll" bind:this={scrollEl}>
       <JourneyGrid data={journeyData}>
         {#each metrics as m}
           <JourneyLine  data={journeyData} metricKey={m.key} color={m.color} label={m.label} />
         {/each}
-        {#each metrics as m}
-          <JourneyNodes data={journeyData} metricKey={m.key} color={m.color} />
+        {#each metrics as m, mi}
+          <JourneyNodes data={journeyData} metricKey={m.key} color={m.color} offsets={nodeOffsets[mi]} />
         {/each}
       </JourneyGrid>
       <JourneyStages data={journeyData} />
@@ -158,8 +179,8 @@
         axisWidth={LEFT_AXIS_WIDTH}
       />
     </div>
-
   </div>
+
 </div>
 
 <!-- ── Single shared drawer ────────────────────────────────────────────────── -->
@@ -224,128 +245,222 @@
 
   :global(body) { background: #F4EFE5; margin: 0; padding: 0; }
 
-  .journey-wrapper { background: #F4EFE5; color: #5A3E28; }
-
-  /* ── Persona switcher ───────────────────────────────────────── */
-  .persona-switcher {
+  .journey-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 1px;
-    background: #DFC3A8;
+    background: #F4EFE5;
+    color: #5A3E28;
+    min-height: 100vh;
+  }
+
+  /* ── Navigation bar ─────────────────────────────────────────── */
+  .journey-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 52px;
+    background: #EDE5D8;
     border-bottom: 1px solid #DFC3A8;
+    padding: 0 16px 0 20px;
+  }
+
+  /* Left: title + legend */
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-shrink: 0;
+  }
+
+  .nav-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #7A5A3A;
+    white-space: nowrap;
+  }
+
+  .nav-divider {
+    width: 1px;
+    height: 20px;
+    background: #DFC3A8;
+    flex-shrink: 0;
+  }
+
+  /* Centre: persona tabs — flex-grows to fill remaining space */
+  .nav-personas {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 1;
+    justify-content: center;
+    padding: 0 16px;
   }
 
   .persona-tab {
     display: flex;
     align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    background: #F4EFE5;
-    border: none;
+    gap: 8px;
+    padding: 5px 12px 5px 7px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 3px;
     cursor: pointer;
-    text-align: left;
-    transition: background 0.15s;
-    width: 100%;
+    transition: background 0.15s, border-color 0.15s;
+    white-space: nowrap;
   }
 
-  .persona-tab:hover { background: #EDE5D8; }
+  .persona-tab:hover {
+    background: #F4EFE5;
+    border-color: #DFC3A8;
+  }
 
   .persona-tab--active {
-    background: #EDE5D8;
-    box-shadow: inset 3px 0 0 #C4956A;
+    background: #F4EFE5;
+    border-color: #C4956A;
+    box-shadow: 0 1px 3px rgba(90,62,40,0.08);
   }
 
-  .tab-initials {
-    width: 30px; height: 30px;
+  .tab-avatar {
+    width: 26px;
+    height: 26px;
     border-radius: 50%;
     background: #DFC3A8;
     color: #5A3E28;
     font-family: 'Space Mono', monospace;
-    font-size: 9px; font-weight: 700;
-    display: flex; align-items: center; justify-content: center;
+    font-size: 8px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
-    transition: background 0.15s;
+    transition: background 0.15s, color 0.15s;
   }
 
-  .persona-tab--active .tab-initials { background: #C4956A; color: #F4EFE5; }
+  .persona-tab--active .tab-avatar {
+    background: #C4956A;
+    color: #F4EFE5;
+  }
 
-  .tab-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .tab-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
 
   .tab-name {
     font-family: 'Space Mono', monospace;
-    font-size: 9px; font-weight: 700; color: #5A3E28;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    font-size: 9px;
+    font-weight: 700;
+    color: #5A3E28;
+    line-height: 1.2;
   }
 
   .tab-type {
     font-family: 'DM Sans', sans-serif;
-    font-size: 8px; text-transform: uppercase;
-    letter-spacing: 0.08em; color: #A08060;
+    font-size: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #A08060;
+    line-height: 1.2;
   }
 
-  /* ── Profile block ──────────────────────────────────────────── */
-  .profile-block { padding: 0 0 10px; }
-
-  .profile-header {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 14px 10px;
-    border-bottom: 1px solid #DFC3A8;
-    background: #EDE5D8;
-  }
-
-  .avatar {
-    width: 36px; height: 36px; border-radius: 50%;
-    background: #C4956A; color: #F4EFE5;
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
-    display: flex; align-items: center; justify-content: center;
+  /* Right: action buttons */
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     flex-shrink: 0;
   }
-
-  .profile-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-
-  .profile-name {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px; font-weight: 700; color: #5A3E28; letter-spacing: 0.03em;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-
-  .profile-role {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 9px; color: #A08060; letter-spacing: 0.06em; text-transform: uppercase;
-  }
-
-  .detail-block { padding: 10px 14px 4px; display: flex; flex-direction: column; gap: 6px; }
-
-  .detail-row { display: flex; align-items: baseline; gap: 6px; }
-
-  .detail-key {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 9px; font-weight: 500; text-transform: uppercase;
-    letter-spacing: 0.07em; color: #BFA080; flex-shrink: 0; width: 72px;
-  }
-
-  .detail-val { font-family: 'Space Mono', monospace; font-size: 9px; color: #5A3E28; line-height: 1.5; }
-
-  /* ── Index header ───────────────────────────────────────────── */
-  .index-header { display: flex; align-items: center; justify-content: space-between; padding-right: 16px; }
 
   /* ── About Plutchik button ──────────────────────────────────── */
   .plutchik-btn {
     display: flex; align-items: center; gap: 6px;
     font-family: 'Space Mono', monospace;
     font-size: 9px; letter-spacing: 0.07em; text-transform: uppercase;
-    color: #A08060; background: #EDE5D8;
+    color: #A08060; background: #F4EFE5;
     border: 1px solid #DFC3A8; border-radius: 2px;
     padding: 5px 10px; cursor: pointer;
     transition: background 0.15s, color 0.15s, border-color 0.15s;
     white-space: nowrap;
   }
 
-  .plutchik-btn:hover { background: #DFC3A8; color: #5A3E28; border-color: #C4956A; }
+  .plutchik-btn:hover   { background: #DFC3A8; color: #5A3E28; border-color: #C4956A; }
   .plutchik-btn--active { background: #C4956A; color: #F4EFE5; border-color: #C4956A; }
 
-  /* ── Scroll container ───────────────────────────────────────── */
+  /* ── Persona info strip ─────────────────────────────────────── */
+  .persona-strip {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 20px;
+    background: #F4EFE5;
+    border-bottom: 1px solid #DFC3A8;
+    flex-wrap: wrap;
+  }
+
+  .strip-avatar {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: #C4956A; color: #F4EFE5;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .strip-name-block {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex-shrink: 0;
+  }
+
+  .strip-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px; font-weight: 700; color: #5A3E28;
+    letter-spacing: 0.02em;
+  }
+
+  .strip-role {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px; text-transform: uppercase;
+    letter-spacing: 0.08em; color: #A08060;
+  }
+
+  .strip-divider {
+    width: 1px; height: 24px;
+    background: #DFC3A8; flex-shrink: 0;
+  }
+
+  .strip-field {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    flex-shrink: 0;
+  }
+
+  .strip-key {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 8px; font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: #BFA080;
+  }
+
+  .strip-val {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px; color: #5A3E28;
+  }
+
+  /* ── Chart area ─────────────────────────────────────────────── */
+  .journey-index { display: flex; flex-direction: column; }
+
   .shared-scroll { overflow-x: auto; overflow-y: visible; background: #F4EFE5; position: relative; }
 
   /* ── Drawer footer: step nav ────────────────────────────────── */

@@ -33,10 +33,10 @@ export function ratingToLabel(val) {
 
 // ── Stage color palette ───────────────────────────────────────────────────────
 export const STAGE_COLORS = [
-  '#EDC4A1', // Desert Sand
+  '#F1DDCB', // Desert Sand
   '#EDCAAA', // Desert Sand 2
-  '#EDCFB3', // Desert Sand 3
-  '#EDD5BD', // Almond Cream
+  '#FCFFB2', // Desert Sand 3
+  '#CCFFB2', // Almond Cream
   '#EDDAC6', // Almond Cream 2
   '#EDE0CF', // Almond Cream 3
   '#EDE5D8', // Soft Linen
