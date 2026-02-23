@@ -1,5 +1,12 @@
 <script>
-    /** Full persona object from journeyPersonas.json */
+    /** @typedef {{ label: string, value: number, minLabel?: string, maxLabel?: string }} StateItem */
+    /** @typedef {{ label: string, sentiments: number[] }} ThemeItem */
+    /** @typedef {{ initials: string, name: string, role: string, age: number, gender: string, occupation: string, caregiver: string, preference: string, diagnosed: string, imageFile: string }} PersonaProfile */
+    /** @typedef {{ id?: string, type?: string, profile: PersonaProfile, currentState?: StateItem[], discussionThemes?: ThemeItem[] }} Persona */
+
+    /** Full persona object from journeyPersonas.json
+     * @type {Persona | null}
+     */
     export let persona = null;
   
     function tileColor(v) {
@@ -138,14 +145,14 @@
     }
   
     .hero-role {
-      font-family: 'DM Sans', sans-serif; font-size: 10px;
+      font-family: 'IBM Plex Sans', sans-serif; font-size: 10px;
       text-transform: uppercase; letter-spacing: 0.08em; color: #A08060; margin: 0;
     }
   
     .hero-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
   
     .pill {
-      font-family: 'DM Sans', sans-serif; font-size: 9px; color: #7A5A3A;
+      font-family: 'IBM Plex Sans', sans-serif; font-size: 9px; color: #7A5A3A;
       background: #EDE5D8; border: 1px solid #DFC3A8; border-radius: 20px;
       padding: 2px 8px;
     }
@@ -157,7 +164,7 @@
     }
   
     .dk {
-      font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 500;
+      font-family: 'IBM Plex Sans', sans-serif; font-size: 9px; font-weight: 500;
       text-transform: uppercase; letter-spacing: 0.07em; color: #BFA080;
     }
   
@@ -172,7 +179,7 @@
     /* Dark band heading — matches the screenshot */
     .band-head {
       background: #3A3A3A; color: #E8E0D4;
-      font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 600;
+      font-family: 'IBM Plex Sans', sans-serif; font-size: 9px; font-weight: 600;
       text-transform: uppercase; letter-spacing: 0.12em;
       padding: 5px 22px; line-height: 1;
     }
@@ -187,7 +194,7 @@
     .state-row { display: flex; align-items: flex-start; gap: 14px; }
   
     .state-lbl {
-      font-family: 'DM Sans', sans-serif; font-size: 11px; color: #3A3A3A;
+      font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; color: #3A3A3A;
       width: 150px; flex-shrink: 0; padding-top: 2px; line-height: 1.4;
     }
   
@@ -224,7 +231,7 @@
     .theme-row:last-of-type { border-bottom: none; }
   
     .theme-lbl {
-      font-family: 'DM Sans', sans-serif; font-size: 11px; color: #3A3A3A;
+      font-family: 'IBM Plex Sans', sans-serif; font-size: 11px; color: #3A3A3A;
       width: 150px; flex-shrink: 0; line-height: 1.4;
     }
   
@@ -246,6 +253,6 @@
     .ls { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
   
     .ll {
-      font-family: 'DM Sans', sans-serif; font-size: 8.5px; color: #BFA080;
+      font-family: 'IBM Plex Sans', sans-serif; font-size: 8.5px; color: #BFA080;
     }
   </style>
