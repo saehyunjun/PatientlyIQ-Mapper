@@ -11,7 +11,6 @@
   import StepDetailContent    from '$lib/journeymapper2/StepDetailContent.svelte';
   import PlutchikContent      from '$lib/journeymapper2/PlutchikContent.svelte';
   import PersonaDetailContent from '$lib/journeymapper2/PersonaDetailContent.svelte';
-  import ExperienceWheel   from '$lib/journeymapper2/ExperienceWheel.svelte';
 
   import { STEP_WIDTH, LEFT_AXIS_WIDTH, valueToY } from '$lib/journeymapper2/journeyConfig.js';
   import { selectedIndex } from '$lib/journeymapper2/journeyStore.js';
@@ -91,7 +90,7 @@
     drawerMode === 'step' && journeyData[$selectedIndex]
       ? `${$selectedIndex + 1} / ${journeyData.length}` : '';
 
-  $: drawerWidth = drawerMode === 'persona' ? 460 : (drawerMode === 'step' && selectedWheelData) ? 560 : 420;
+  $: drawerWidth = drawerMode === 'persona' ? 460 : (drawerMode === 'step' && selectedWheelData) ? 740 : 520;
 
   // ── Tab photo error tracking ──────────────────────────────────────────
   let tabImgError = {};

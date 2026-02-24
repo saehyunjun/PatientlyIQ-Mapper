@@ -37,7 +37,7 @@
 
   <!-- Drawer shell -->
   <aside
-    class="drawer w-5/12"
+    class="drawer w-8/12"
     transition:fly={{ x: 120, duration: 320, easing: cubicOut }}
     role="complementary"
     aria-label={title || 'Detail panel'}
