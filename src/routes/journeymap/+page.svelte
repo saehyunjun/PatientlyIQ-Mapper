@@ -309,11 +309,11 @@
 
 <style>
 
-  :global(body) { background: #F4EFE5; margin: 0; padding: 0; }
+  :global(body) { background: #FAF9F5; margin: 0; padding: 0; }
 
   .journey-wrapper {
     display: flex; flex-direction: column;
-    background: #F4EFE5; color: #5A3E28; min-height: 100vh;
+    background: #FAF9F5; color: #5A3E28; min-height: 100vh;
   }
 
   /* ── Nav ─────────────────────────────────────────────────────────────── */

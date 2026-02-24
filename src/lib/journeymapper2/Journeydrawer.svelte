@@ -43,7 +43,9 @@
     aria-label={title || 'Detail panel'}
   >
     <!-- Header -->
+     
     <div class="drawer-header">
+    
       <div class="header-meta">
         {#if eyebrow}
           <span class="header-eyebrow">{eyebrow}</span>
@@ -65,19 +67,20 @@
           </svg>
         </button>
       </div>
-    </div>
+
+    <!-- Footer -->
+  </div>
+  {#if $$slots.footer}
+  <div class="drawer-nav">
+    <slot name="footer" />
+  </div>
+{/if}
 
     <!-- Scrollable body -->
     <div class="drawer-body">
       <slot />
     </div>
 
-    <!-- Footer -->
-    {#if $$slots.footer}
-      <div class="drawer-footer">
-        <slot name="footer" />
-      </div>
-    {/if}
   </aside>
 {/if}
 
@@ -101,7 +104,7 @@
     z-index: 201;
     display: flex;
     flex-direction: column;
-    background: #F4EFE5;
+    background: #FAF9F5;
     border-left: 5px solid #23ABAB;
     overflow: hidden;
   }
@@ -183,7 +186,7 @@
   .drawer-body::-webkit-scrollbar-thumb { background: #DFC3A8; border-radius: 2px; }
 
   /* ── Footer ─────────────────────────────────────────────────── */
-  .drawer-footer {
+  .drawer-nav {
     display: flex;
     align-items: center;
     justify-content: space-between;

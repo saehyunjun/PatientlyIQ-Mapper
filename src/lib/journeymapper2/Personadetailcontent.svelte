@@ -133,8 +133,8 @@
     .hero-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   
     .hero-name {
-      font-family: 'Space Mono', monospace; font-size: 13px; font-weight: 700;
-      color: #5A3E28; letter-spacing: 0.02em; margin: 0;
+      font-family: 'IBM Plex Serif', serif; font-size: 2em; font-weight: 400;
+      color: #232323; letter-spacing: 0.02em; margin: 0;
     }
   
     .hero-role {
@@ -145,9 +145,9 @@
     .hero-pills { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
   
     .pill {
-      font-family: 'DM Sans', sans-serif; font-size: 9px; color: #7A5A3A;
-      background: #EDE5D8; border: 1px solid #DFC3A8; border-radius: 20px;
-      padding: 2px 8px;
+      font-family: 'Space Mono', monospace; font-size: .825em; color: #232323;
+      background: #EDE5D8; border: .5px solid #DFC3A8; border-radius: 20px;
+      padding: 4px 8px;
     }
   
     /* Details */
