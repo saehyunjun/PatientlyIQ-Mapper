@@ -155,12 +155,7 @@
       display: grid; grid-template-columns: 78px 1fr;
       gap: 5px 10px; padding: 4px 22px 18px; align-items: baseline;
     }
-  
-    .dk {
-      font-family: 'DM Sans', sans-serif; font-size: 9px; font-weight: 500;
-      text-transform: uppercase; letter-spacing: 0.07em; color: #BFA080;
-    }
-  
+
     .dv {
       font-family: 'Space Mono', monospace; font-size: 9px;
       color: #5A3E28; line-height: 1.5;
@@ -209,12 +204,6 @@
       color: #A08060; font-style: italic;
     }
   
-    /* Discussion Themes */
-    .themes-block {
-      padding: 14px 22px 18px;
-      display: flex; flex-direction: column; gap: 0;
-      background: #FAF7F2;
-    }
   
     .theme-row {
       display: flex; align-items: center; gap: 12px;

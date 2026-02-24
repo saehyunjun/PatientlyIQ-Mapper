@@ -38,6 +38,15 @@
       <!-- Step name -->
       <h2 class="step-name">{step.step}</h2>
   
+
+    <!-- Narrative description -->
+      {#if step.narrative_description}
+        <div class="narrative-section">
+          <span class="section-heading">Step Narrative</span>
+          <p class="narrative-text">{step.narrative_description}</p>
+</div>
+{/if}
+
       <!-- Sentiment bar -->
       <div class="sentiment-section">
         <span class="section-heading">Overall Sentiment</span>
