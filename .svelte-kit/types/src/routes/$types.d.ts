@@ -12,8 +12,8 @@ type EnsureDefined<T> = T extends null | undefined ? {} : T;
 type OptionalUnion<U extends Record<string, any>, A extends keyof U = U extends U ? keyof U : never> = U extends unknown ? { [P in Exclude<A, keyof U>]?: never } & U : never;
 export type Snapshot<T = any> = Kit.Snapshot<T>;
 type PageParentData = EnsureDefined<LayoutData>;
-type LayoutRouteId = RouteId | "/" | "/a" | "/a/components/[componentID]" | "/a/docs/[docsID]" | "/alzapoe4" | "/alzsentiment" | "/analytics-config" | "/atlas" | "/bento-grid" | "/cards" | "/changelog" | "/contact" | "/examples" | "/examples/[exampleID]" | "/fun" | "/in" | "/in/[compID]" | "/in/setup" | "/journeymap" | "/journeymapper" | "/journeymapper-demo" | "/luxe" | "/luxe/[componentID]" | "/luxe/usage" | "/mint" | "/oval-demo" | "/oval-test" | "/patientcard" | "/patientsentiment" | "/patientsentiment/serpent" | "/pompe-sentiment" | "/prvatlas" | "/prvconstellation" | "/prvconstellation/[tab]" | "/prvrpd" | "/rpd" | "/rpdd-table" | "/rpdprvdash" | "/rpdprvdash/[tab]" | "/rpdvouchers" | "/section-example" | "/sentimentdash" | "/wordcloud-demo" | null
-type LayoutParams = RouteParams & { componentID?: string; docsID?: string; exampleID?: string; compID?: string; tab?: string }
+type LayoutRouteId = RouteId | "/" | "/a" | "/a/components/[componentID]" | "/a/docs/[docsID]" | "/alzapoe4" | "/alzsentiment" | "/analytics-config" | "/atlas" | "/bento-grid" | "/cards" | "/changelog" | "/contact" | "/in" | "/in/[compID]" | "/in/setup" | "/journeymap" | "/journeymapper" | "/journeymapper-demo" | "/luxe" | "/luxe/[componentID]" | "/luxe/usage" | "/mint" | "/oval-demo" | "/oval-test" | "/patientcard" | "/patientsentiment" | "/patientsentiment/serpent" | "/pompe-sentiment" | "/prvatlas" | "/prvconstellation" | "/prvconstellation/[tab]" | "/prvrpd" | "/rpd" | "/rpdd-table" | "/rpdprvdash" | "/rpdprvdash/[tab]" | "/rpdvouchers" | "/section-example" | "/sentimentdash" | "/wordcloud-demo" | null
+type LayoutParams = RouteParams & { componentID?: string; docsID?: string; compID?: string; tab?: string }
 type LayoutParentData = EnsureDefined<{}>;
 
 export type PageServerData = null;

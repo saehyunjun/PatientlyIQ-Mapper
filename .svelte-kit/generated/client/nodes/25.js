@@ -1,1 +1,1 @@
-export { default as component } from "../../../../src/routes/journeymap/+page.svelte";
+export { default as component } from "../../../../src/routes/luxe/[componentID]/+page.svelte";

@@ -34,7 +34,7 @@
   const JITTER = 7;
 
   function computeOffsets(data, mets) {
-    const ns = data.length, nm = mets.length;
+    const ns = data.length, nm = mets.length;n
     const offs = mets.map(() => new Array(ns).fill(0));
     for (let si = 0; si < ns; si++) {
       const g = new Map();

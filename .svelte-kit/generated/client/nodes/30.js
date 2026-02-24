@@ -1,1 +1,1 @@
-export { default as component } from "../../../../src/routes/luxe/usage/+page.svelte";
+export { default as component } from "../../../../src/routes/patientcard/+page.svelte";

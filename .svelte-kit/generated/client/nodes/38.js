@@ -1,1 +1,1 @@
-export { default as component } from "../../../../src/routes/prvatlas/+page.svelte";
+export { default as component } from "../../../../src/routes/rpd/+page.svelte";

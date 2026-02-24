@@ -1,1 +1,1 @@
-export { default as component } from "../../../../src/routes/sentimentdash/+page.svelte";
+export { default as component } from "../../../../src/routes/wordcloud-demo/+page.svelte";
